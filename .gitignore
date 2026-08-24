@@ -1,0 +1,25 @@
+# 敏感配置（含真实密钥，切勿提交）
+backend/.env
+.env
+.env.local
+
+# Python
+backend/venv/
+backend/__pycache__/
+**/*.pyc
+backend/app.db
+
+# 上传文件与向量数据库
+backend/uploads/
+
+# 前端依赖与构建产物
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# 系统/IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
