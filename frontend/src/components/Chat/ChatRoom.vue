@@ -412,8 +412,9 @@ onMounted(loadPageData)
   min-width: 0;
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 6%);
 }
 
 .conversation-panel,
@@ -496,8 +497,8 @@ onMounted(loadPageData)
 }
 
 .conversation-item.active {
-  color: #409eff;
-  background: #ecf5ff;
+  color: #1f2937;
+  background: #f3f4f6;
 }
 
 .message-list {
@@ -530,7 +531,7 @@ onMounted(loadPageData)
 
 .message-row.user .message-bubble {
   color: #fff;
-  background: #409eff;
+  background: #1f2937;
   border-bottom-right-radius: 4px;
 }
 

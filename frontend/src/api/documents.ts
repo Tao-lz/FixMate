@@ -10,6 +10,21 @@ export async function getDocuments(
   return response.data
 }
 
+export async function uploadDocument(
+  knowledgeBaseId: number,
+  file: File
+): Promise<Document> {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const response = await request.post<Document>(
+    `/knowledge-bases/${knowledgeBaseId}/documents/upload`,
+    formData,
+    { timeout: 120_000 }
+  )
+
+  return response.data
+}
 
 export async function deleteDocument(
   documentId: number

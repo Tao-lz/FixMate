@@ -2,7 +2,8 @@
 <el-container class="app-layout">
     <el-aside width="220px" class="sidebar">
         <div class="logo">
-            技术文档助手
+            <div class="logo-icon">+</div>
+            <span>技术文档助手</span>
         </div>
 
         <el-menu router
@@ -17,19 +18,19 @@
 
     <el-container>
         <el-header class="header">
-            <strong>{{ pageTitle }}</strong>
+            <strong class="header-title">{{ pageTitle }}</strong>
 
             <div class="user-area">
-                <span>
-                    {{ authStore.user?.username ?? '用户' }} <!-- 当左侧值是 null / undefined，就使用右侧默认值 '用户'； -->
+                <span class="user-name">
+                    {{ authStore.user?.username ?? '用户' }}
                 </span>
-                <el-button link type="primary" @click="handleLogout">
+                <el-button link class="logout-btn" @click="handleLogout">
                     退出登录
                 </el-button>
             </div>
         </el-header>
         <el-main class="main-content">
-            <RouterView /><!-- 路由出口，根据当前路由渲染对应的组件内容 -->
+            <RouterView />
         </el-main>
     </el-container>
 </el-container>
@@ -61,7 +62,7 @@ onMounted(async () => {
     }
 
     if (!authStore.isLoggedIn()) {
-        router.replace('/login')/* 替换当前历史记录，不新增历史。跳转后，浏览器回退按钮回不到跳转前页面。 */
+        router.replace('/login')
     }
 })
 </script>
@@ -77,18 +78,56 @@ onMounted(async () => {
 }
 
 .logo {
-  height: 60px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  background: #1f2937;
+  color: #ffffff;
+  font-size: 20px;
   font-weight: 600;
-  color: #409eff;
-  border-bottom: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.logo span {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  letter-spacing: 0.5px;
 }
 
 .menu {
   border-right: none;
+  background: transparent;
+  padding: 12px 10px;
+}
+
+.menu :deep(.el-menu-item) {
+  color: #6b7280;
+  border-radius: 10px;
+  margin: 4px 0;
+  font-weight: 500;
+}
+
+.menu :deep(.el-menu-item:hover) {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.menu :deep(.el-menu-item.is-active) {
+  background: #f3f4f6;
+  color: #1f2937;
+  font-weight: 600;
 }
 
 .header {
@@ -99,13 +138,29 @@ onMounted(async () => {
   border-bottom: 1px solid #e5e7eb;
 }
 
+.header-title {
+  font-size: 17px;
+  color: #1f2937;
+}
+
 .user-area {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+}
+
+.user-name {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.logout-btn {
+  color: #1f2937;
+  font-weight: 500;
 }
 
 .main-content {
-  background: #f5f7fa;
+  background: #f9fafb;
+  padding: 24px;
 }
 </style>

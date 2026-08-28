@@ -533,8 +533,8 @@ onMounted(loadPageData)
   padding: 24px;
   background: #ffffff;
   border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 4%);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 6%);
 }
 
 .document-panel {
@@ -585,14 +585,14 @@ onMounted(loadPageData)
 }
 
 .knowledge-card:hover {
-  border-color: #a0cfff;
-  box-shadow: 0 4px 12px rgb(64 158 255 / 10%);
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgb(31 41 55 / 10%);
 }
 
 .knowledge-card.active {
-  color: #409eff;
-  background: #ecf5ff;
-  border-color: #409eff;
+  color: #1f2937;
+  background: #f3f4f6;
+  border-color: #1f2937;
 }
 
 .card-content {
