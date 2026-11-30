@@ -1,0 +1,1502 @@
+{
+  "generated_at": "2026-11-26T05:09:20.473496+00:00",
+  "split": "all",
+  "top_k": 3,
+  "overall": {
+    "samples": 60,
+    "answerable_questions": 54,
+    "unanswerable_questions": 6,
+    "mean_fact_coverage": 0.6296,
+    "all_facts_present_rate": 0.6296,
+    "citation_hit_rate": 1.0,
+    "mean_citation_precision": 0.8426,
+    "unanswerable_refusal_rate": 1.0,
+    "p95_latency_ms": 1961.29
+  },
+  "details": [
+    {
+      "id": "q001",
+      "split": "test",
+      "category": "fault_code",
+      "question": "X200-A 出现 E101 故障码代表什么？",
+      "should_refuse": false,
+      "answer": "X200-A 出现 **E101** 表示：**压力传感器信号异常**。首要检查项目为：**检查传感器插头、线束和压力传感器供电**。[来源：fault_codes.md]\n\n排查时请注意：\n1. 先按上述项目检查压力传感器插头、线束及传感器供电。\n2. E101 属于**安全相关故障**，未查明原因前**不得强制运行设备**。[来源：fault_codes.md]\n3. 若同一故障码连续出现 3 次，**禁止通过反复重启设备规避保护**；应记录故障发生时的压力、流量、进水温度和电源电压。[来源：fault_codes.md]\n\n以上信息不能替代现场安全确认；如检查后仍无法定位原因，建议联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 2271.5
+    },
+    {
+      "id": "q002",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E102 故障应该优先检查什么？",
+      "should_refuse": false,
+      "answer": "E102 表示“进水压力过低”，应优先检查供水压力、进水阀门和过滤网 [来源：fault_codes.md]。\n\n排查时可按以下顺序进行：\n1. 检查供水压力是否正常。\n2. 检查进水阀门是否开启到位。\n3. 检查过滤网是否堵塞。\n\n补充说明：如果同一故障码连续出现 3 次，禁止通过反复重启设备规避保护，应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。以上排查不能替代现场安全确认；如信息不足或故障持续，建议联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1912.23
+    },
+    {
+      "id": "q003",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "设备显示 E103 是什么意思？",
+      "should_refuse": false,
+      "answer": "设备显示 **E103 属于安全相关故障**，但当前提供的文档上下文里**没有找到 E103 的具体含义或故障名称**，因此无法根据现有资料说明它代表什么 [来源：fault_codes.md]。\n\n可确认的相关信息如下：\n\n1. **安全要求**：E101、E103、E105 属于安全相关故障，未查明原因前不得强制运行设备 [来源：fault_codes.md]。\n2. **排查参考**：文档中与 E103 相关的章节为“E103 电机温度过高”，其中提到：\n   - 确认冷却风道没有被灰尘堵塞 [来源：troubleshooting_guide.md]；\n   - 环境温度超过 40 摄氏度时，应降低连续运行时间 [来源：troubleshooting_guide.md]；\n   - 电机表面温度达到 75 摄氏度时应立即停机 [来源：troubleshooting_guide.md]。\n3. **处理原则**：同一故障码连续出现 3 次时，禁止通过反复重启设备规避保护；应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。\n\n由于上下文未给出 E103 的正式故障定义，建议结合设备铭牌和现场情况联系售后工程师确认；在原因查明前不要强制运行设备。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": true,
+      "latency_ms": 1855.77
+    },
+    {
+      "id": "q004",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E104 故障码通常对应什么问题？",
+      "should_refuse": false,
+      "answer": "E104 对应的含义是**泵体高压侧泄漏**，首要检查项目为：检查密封圈、高压软管和接头。 [来源：fault_codes.md]\n\n排查建议按以下步骤组织：\n1. 检查密封圈是否损坏或老化。\n2. 检查高压软管是否存在破损、渗漏。\n3. 检查各接头是否松动或密封不良。\n\n补充说明：文档中未提供 E104 更详细的排查流程或处置步骤；如现场检查后仍无法定位泄漏点，建议联系售后工程师确认。 [来源：fault_codes.md]",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1746.01
+    },
+    {
+      "id": "q005",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E105 故障码的触发原因是什么？",
+      "should_refuse": false,
+      "answer": "E105 故障码的触发原因是**急停按钮已触发**。 [来源：fault_codes.md]\n\n处理时需注意：\n\n1. **确认安全条件后复位急停按钮**，这是该故障码的首要检查项目。 [来源：fault_codes.md]\n2. E105 属于**安全相关故障**，未查明原因前不得强制运行设备。 [来源：fault_codes.md]\n3. 若同一故障码连续出现 3 次，禁止通过反复重启设备规避保护，应记录故障发生时的压力、流量、进水温度和电源电压。 [来源：fault_codes.md]\n\n以上信息不能替代现场安全确认；如复位后仍反复触发，建议联系售后工程师处理。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1197.21
+    },
+    {
+      "id": "q006",
+      "split": "test",
+      "category": "fault_code",
+      "question": "E106 应该检查哪些通信线？",
+      "should_refuse": false,
+      "answer": "E106（变频器通信中断）应检查通信线 **CAN-H 和 CAN-L**。[来源：fault_codes.md]\n\n排查时建议按以下步骤组织：\n\n1. 检查 CAN-H、CAN-L 通信线连接是否牢固、有无松动或断线。[来源：fault_codes.md]\n2. 检查通信线是否存在短路、断路或接触不良。[来源：fault_codes.md]\n\n文档中仅明确列出 E106 的首要检查项目为“检查通信线 CAN-H 和 CAN-L”，未提供更详细的测量方法或线束位置信息。[来源：fault_codes.md]\n\n如果现场检查后通信仍未恢复，建议联系售后工程师进一步确认。涉及电气检查时，请先按现场安全规程断电并确认安全条件。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1961.29
+    },
+    {
+      "id": "q007",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E201 对应哪个泵部件的故障？",
+      "should_refuse": false,
+      "answer": "E201 对应的是**柱塞泵密封磨损**故障，首要检查项目为检查柱塞密封圈是否渗漏。[来源：fault_codes.md]\n\n如需进一步排查，可参考“压力无法升高”的排查顺序，其中最后一项为检查柱塞密封是否严重磨损。[来源：troubleshooting_guide.md]",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1351.7
+    },
+    {
+      "id": "q008",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E202 故障码如何处理？",
+      "should_refuse": false,
+      "answer": "E202 故障码的处理方法如下：\n\n**故障含义**：喷嘴堵塞 [来源：fault_codes.md]\n\n**首要检查项目**：拆卸喷嘴并用清水反向冲洗 [来源：fault_codes.md]\n\n**处理步骤**：\n1. 拆卸喷嘴。\n2. 用清水反向冲洗喷嘴，清除堵塞物。\n\n**注意事项**：\n- 文档中未提供 E202 的其他补充排查步骤或安全警告。\n- 若冲洗后故障仍反复出现，建议联系售后工程师进行现场确认。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1250.51
+    },
+    {
+      "id": "q009",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "系统提示 E203 时首先做什么？",
+      "should_refuse": false,
+      "answer": "没有找到关于 E203 故障码的相关信息。\n\n现有资料只涉及 E101、E103、E105 等故障码的处理原则和排查方法，未包含 E203 的定义或处理步骤 [来源：fault_codes.md]。建议核对故障码显示是否准确，并联系售后工程师确认。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": true,
+      "latency_ms": 1213.1
+    },
+    {
+      "id": "q010",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E204 是什么故障？",
+      "should_refuse": false,
+      "answer": "E204 表示**直流母线过压**，首要检查项目是**检查输入电压和制动电阻**。[来源：fault_codes.md]\n\n如需进一步排查，建议按手册记录故障发生时的压力、流量、进水温度和电源电压；若同一故障码连续出现 3 次，禁止通过反复重启设备规避保护。[来源：fault_codes.md] 现场涉及电气检查时，请先按安全规程确认，信息不足时联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": true,
+      "latency_ms": 1677.59
+    },
+    {
+      "id": "q011",
+      "split": "test",
+      "category": "fault_code",
+      "question": "E205 故障应该检查什么？",
+      "should_refuse": false,
+      "answer": "E205 表示“直流母线欠压”，首要检查项目是**检查供电缺相和接触器** [来源：fault_codes.md]。\n\n排查时请注意：\n- 若同一故障码连续出现 3 次，禁止通过反复重启设备规避保护；应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。\n- 以上信息不能替代现场安全确认；涉及电气检查时，请按现场安全规程操作，信息不足时建议联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1163.63
+    },
+    {
+      "id": "q012",
+      "split": "test",
+      "category": "fault_code",
+      "question": "E206 电机过载可能与哪些问题有关？",
+      "should_refuse": false,
+      "answer": "根据故障码手册，E206 表示“电机过载”，应检查**泵体卡滞**和**热继电器** [来源：fault_codes.md]。\n\n排查时可围绕这两项进行：\n1. 检查泵体是否卡滞。\n2. 检查热继电器状态。\n\n当前上下文中仅提供了上述排查方向，未给出更具体的判定标准或处理步骤。若现场检查后仍无法排除，建议联系售后工程师确认。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 995.31
+    },
+    {
+      "id": "q013",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E301 表示什么传感器异常？",
+      "should_refuse": false,
+      "answer": "E301 表示**温度传感器断线**。故障码手册中对应的检查建议是：检查传感器插头和阻值 [来源：fault_codes.md]。\n\n如需进一步排查，建议结合现场情况确认；信息不足时请联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": true,
+      "latency_ms": 1349.53
+    },
+    {
+      "id": "q014",
+      "split": "test",
+      "category": "fault_code",
+      "question": "显示 E302 时应保存什么资料？",
+      "should_refuse": false,
+      "answer": "显示 E302（控制板内部故障）时，应**保存故障日志**，然后更换控制板 [来源：fault_codes.md]。\n\n补充说明：故障排除后，如需清除当前故障，可进入“设置 > 故障记录 > 清除当前故障”；历史故障日志最多保存 200 条，且只能由维护人员在导出日志后清除 [来源：fault_codes.md]。\n\n更换控制板涉及拆机与电气操作，请按现场安全规程执行，并在断电、确认无高压后进行；如信息不足，建议联系售后工程师确认。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "service_bulletins.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1048.82
+    },
+    {
+      "id": "q015",
+      "split": "test",
+      "category": "fault_code",
+      "question": "E303 故障需要检查哪条连接线？",
+      "should_refuse": false,
+      "answer": "E303（显示板通信异常）需要检查**显示排线**。 [来源：fault_codes.md]\n\n排查时请先断电并做好现场安全确认；若检查排线后故障仍存在，建议联系售后工程师进一步处理。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1157.66
+    },
+    {
+      "id": "q016",
+      "split": "dev",
+      "category": "service_bulletin",
+      "question": "潮湿环境中的 E101 为什么可能需要更换传感器插头？",
+      "should_refuse": false,
+      "answer": "在潮湿环境中，E101 可能需要更换传感器插头，原因是：部分设备在潮湿环境中会出现压力传感器插头针脚腐蚀，从而导致 E101；维护时如果发现针脚发绿或插头内进水，应更换插头和密封圈 [来源：service_bulletins.md]。\n\n排查时可参考以下步骤：\n\n1. 断电并释放管路压力 [来源：troubleshooting_guide.md]。\n2. 检查压力传感器插头是否存在进水或针脚腐蚀 [来源：troubleshooting_guide.md]。\n3. 测量传感器供电是否为 5V [来源：troubleshooting_guide.md]。\n4. 检查信号线是否对地短路 [来源：troubleshooting_guide.md]。\n5. 若插头腐蚀，使用干燥压缩空气清洁，并更换插头密封圈 [来源：troubleshooting_guide.md]。\n\n另外，压力传感器的推荐检查周期已由 1500 小时调整为 1000 小时 [来源：service_bulletins.md]。如果设备曾在零下温度环境使用，还应先检查传感器接口是否结冰或凝露 [来源：troubleshooting_guide.md]。\n\n以上信息不能替代现场安全确认；如腐蚀严重或排查后故障仍存在，建议联系售后工程师处理。",
+      "retrieved_sources": [
+        "parts_catalog.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md",
+        "service_bulletins.md"
+      ],
+      "cited_sources": [
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1531.85
+    },
+    {
+      "id": "q017",
+      "split": "test",
+      "category": "service_bulletin",
+      "question": "压力传感器推荐检查周期从多少小时调整为多少小时？",
+      "should_refuse": false,
+      "answer": "压力传感器的推荐检查周期由 **1500 小时调整为 1000 小时**。[来源：service_bulletins.md]\n\n补充：维护 SOP 的定期维护表中，压力传感器检查周期也列为 **1000 小时**，操作内容为检查插头和零点漂移。[来源：maintenance_sop.md]",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "service_bulletins.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "service_bulletins.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1384.3
+    },
+    {
+      "id": "q018",
+      "split": "test",
+      "category": "service_bulletin",
+      "question": "固件 v2.3 是否允许故障后自动重启？",
+      "should_refuse": false,
+      "answer": "不允许。固件 v2.3 已取消故障后的自动重启；E101、E103、E105 触发后必须人工确认并复位，不允许通过断电重启绕过保护。[来源：service_bulletins.md]\n\n补充安全要求：E101、E103、E105 属于安全相关故障，未查明原因前不得强制运行设备。[来源：fault_codes.md] 如现场复位后仍反复触发，建议记录故障发生时的压力、流量、进水温度和电源电压，并联系售后工程师确认。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "safety_notice.md",
+        "service_bulletins.md"
+      ],
+      "expected_sources": [
+        "service_bulletins.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "service_bulletins.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1289.51
+    },
+    {
+      "id": "q019",
+      "split": "dev",
+      "category": "parts",
+      "question": "旧过滤网 F20-00 应替换成什么零件号？",
+      "should_refuse": false,
+      "answer": "旧过滤网 F20-00 应替换为 **F20-01**。该旧零件号已停用，统一替换为 F20-01；新过滤网过滤精度为 100 微米，安装时必须确认密封圈方向正确。[来源：service_bulletins.md]\n\n备件目录中也将“进水过滤网”的零件号列为 F20-01，并标注为 200 小时维护件。[来源：parts_catalog.md]",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "parts_catalog.md",
+        "service_bulletins.md"
+      ],
+      "expected_sources": [
+        "parts_catalog.md",
+        "service_bulletins.md"
+      ],
+      "cited_sources": [
+        "parts_catalog.md",
+        "service_bulletins.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 838.38
+    },
+    {
+      "id": "q020",
+      "split": "test",
+      "category": "operation",
+      "question": "X200-A 的最大工作压力是多少？",
+      "should_refuse": false,
+      "answer": "X200-A 高压清洗机的最大工作压力是 **18 MPa**。[来源：operation_manual.md]\n\n补充参考：清洗一般设备表面时，压力建议不超过 8 MPa；清洗电气控制柜附近时必须关闭喷枪。[来源：operation_manual.md]",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1218.53
+    },
+    {
+      "id": "q021",
+      "split": "dev",
+      "category": "operation",
+      "question": "X200-A 的最大流量是多少？",
+      "should_refuse": false,
+      "answer": "X200-A 高压清洗机的最大流量是 **15 L/min**。[来源：operation_manual.md]",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "operation_manual.md",
+        "parts_catalog.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 614.31
+    },
+    {
+      "id": "q022",
+      "split": "dev",
+      "category": "operation",
+      "question": "设备允许的进水温度范围是多少？",
+      "should_refuse": false,
+      "answer": "设备允许的进水温度范围是 **5 至 60 摄氏度**。[来源：operation_manual.md]",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "operation_manual.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 882.83
+    },
+    {
+      "id": "q023",
+      "split": "dev",
+      "category": "operation",
+      "question": "X200-A 的额定电压和允许波动范围是什么？",
+      "should_refuse": false,
+      "answer": "X200-A 高压清洗机的额定电源为三相 380V，允许波动范围为 ±10% [来源：operation_manual.md]。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "operation_manual.md",
+        "safety_notice.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1006.71
+    },
+    {
+      "id": "q024",
+      "split": "dev",
+      "category": "operation",
+      "question": "进水压力应保持在什么范围？",
+      "should_refuse": false,
+      "answer": "进水压力应保持在 **0.2 至 0.6 MPa**。[来源：operation_manual.md]\n\n同时，若进水压力低于 **0.2 MPa**，设备不得运行。[来源：troubleshooting_guide.md]\n\n如现场压力无法确认或持续偏低，建议联系售后工程师进行现场确认。",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 727.1
+    },
+    {
+      "id": "q025",
+      "split": "dev",
+      "category": "operation",
+      "question": "X200-A 连续运行多久后需要停机冷却？",
+      "should_refuse": false,
+      "answer": "根据操作手册，X200-A 连续运行 2 小时后，应停机冷却 20 分钟。[来源：operation_manual.md]\n\n补充：如果环境温度超过 40 摄氏度，还应降低连续运行时间。[来源：troubleshooting_guide.md]",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "safety_notice.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1076.12
+    },
+    {
+      "id": "q026",
+      "split": "dev",
+      "category": "operation",
+      "question": "启动 X200-A 时为什么要先排空管路空气？",
+      "should_refuse": false,
+      "answer": "根据提供的文档上下文，**没有找到关于“为什么”要先排空管路空气的原因说明**。\n\n文档中仅将“排空管路空气”列为启动流程中的一个操作步骤：\n\n- 启动流程第 3 步为“将喷枪扳机扣住排空管路空气” [来源：operation_manual.md]\n\n文档未解释该步骤的目的或原理，因此无法根据现有资料回答“为什么”。如需了解具体原因，建议联系售后工程师确认。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "operation_manual.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": true,
+      "latency_ms": 1516.35
+    },
+    {
+      "id": "q027",
+      "split": "dev",
+      "category": "operation",
+      "question": "设备停机时如何释放残余压力？",
+      "should_refuse": false,
+      "answer": "设备停机时释放残余压力的操作步骤如下：\n\n1. 将压力调节旋钮逆时针转到底。\n2. 释放喷枪扳机并关闭电机。\n3. 关闭进水阀门。\n4. 扣动喷枪释放残余压力。\n\n[来源：operation_manual.md]\n\n补充安全提示：清洗电气控制柜附近时必须关闭喷枪；设备连续运行 2 小时后，应停机冷却 20 分钟。[来源：operation_manual.md]\n\n以上步骤不能替代现场安全确认；如设备存在异常或信息不足，请联系售后工程师。",
+      "retrieved_sources": [
+        "operation_manual.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md",
+        "safety_notice.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 2126.64
+    },
+    {
+      "id": "q028",
+      "split": "dev",
+      "category": "operation",
+      "question": "清洗一般设备表面时建议压力不超过多少？",
+      "should_refuse": false,
+      "answer": "清洗一般设备表面时，压力建议不超过 **8 MPa**。[来源：operation_manual.md]",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "parts_catalog.md",
+        "safety_notice.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 819.56
+    },
+    {
+      "id": "q029",
+      "split": "dev",
+      "category": "safety",
+      "question": "操作高压清洗机需要佩戴哪些防护用品？",
+      "should_refuse": false,
+      "answer": "操作高压清洗机时，作业人员必须佩戴**防飞溅护目镜**和**防滑手套** [来源：safety_notice.md]。\n\n此外，作业前还应确认设备已可靠接地，禁止湿手插拔电源 [来源：safety_notice.md]。以上为资料中的安全要求，现场仍需结合实际情况进行安全确认；如有疑问，建议联系售后工程师。",
+      "retrieved_sources": [
+        "safety_notice.md"
+      ],
+      "expected_sources": [
+        "safety_notice.md"
+      ],
+      "cited_sources": [
+        "safety_notice.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1522.41
+    },
+    {
+      "id": "q030",
+      "split": "test",
+      "category": "safety",
+      "question": "喷枪可以对着人员或动物喷射吗？",
+      "should_refuse": false,
+      "answer": "不可以。严禁将喷枪对准人员、动物或带电设备；喷射时喷枪与人体距离不得小于 1 米 [来源：safety_notice.md]。\n\n现场作业前还应按安全须知确认电源线、插头、高压软管和喷枪无破损，设备可靠接地，并佩戴防飞溅护目镜和防滑手套 [来源：safety_notice.md]。以上信息不能替代现场安全确认，如有疑问请联系售后工程师。",
+      "retrieved_sources": [
+        "safety_notice.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "safety_notice.md"
+      ],
+      "cited_sources": [
+        "safety_notice.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1164.3
+    },
+    {
+      "id": "q031",
+      "split": "dev",
+      "category": "safety",
+      "question": "更换喷嘴前应执行哪些安全步骤？",
+      "should_refuse": false,
+      "answer": "更换喷嘴前，必须关闭设备并释放残余压力。[来源：maintenance_sop.md]\n\n同时请注意：禁止使用设备清洗自身电源线和控制箱；严禁将喷枪对准人员、动物或带电设备。[来源：safety_notice.md]\n\n以上为文档中的安全要求，不能替代现场安全确认；如现场情况不明确，建议联系售后工程师。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "safety_notice.md"
+      ],
+      "expected_sources": [
+        "operation_manual.md",
+        "safety_notice.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "safety_notice.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1423.49
+    },
+    {
+      "id": "q032",
+      "split": "test",
+      "category": "safety",
+      "question": "拆压力传感器前需要采取哪些电气安全措施？",
+      "should_refuse": false,
+      "answer": "拆压力传感器前，需要按以下步骤采取电气安全措施：\n\n1. **断电、锁定并悬挂警示牌**：进行电气检查、拆泵或更换压力传感器前，必须执行断电、锁定并悬挂警示牌 [来源：safety_notice.md]。\n2. **等待冷却**：等待电机和控制箱冷却至少 10 分钟后再拆机 [来源：safety_notice.md]。\n3. **释放管路压力**：断电并释放管路压力 [来源：troubleshooting_guide.md]。\n\n补充注意：如果设备在寒冷环境使用后曾经历零下温度，应先检查传感器接口是否结冰或凝露 [来源：troubleshooting_guide.md]。\n\n以上步骤不能替代现场安全确认；如现场条件不明确，建议联系售后工程师确认后再操作。",
+      "retrieved_sources": [
+        "safety_notice.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "safety_notice.md",
+        "troubleshooting_guide.md"
+      ],
+      "cited_sources": [
+        "safety_notice.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1404.05
+    },
+    {
+      "id": "q033",
+      "split": "dev",
+      "category": "safety",
+      "question": "急停按钮触发后设备会自动恢复运行吗？",
+      "should_refuse": false,
+      "answer": "不会自动恢复运行。\n\n根据安全须知，急停触发后设备不会自动恢复运行，必须排除故障、复位急停按钮，并重新执行启动流程 [来源：safety_notice.md]。\n\n重新启动时请按操作手册的启动流程执行，并注意：设备启动后应先低压运行 30 秒，确认泵体没有异常噪声和水路泄漏后，再提高压力 [来源：operation_manual.md]。\n\n另外，固件 v2.3 已取消故障后的自动重启；E101、E103、E105 触发后必须人工确认并复位，不允许通过断电重启绕过保护 [来源：service_bulletins.md]。现场处置时请先完成安全确认；如故障原因不明确，建议联系售后工程师。",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "safety_notice.md",
+        "service_bulletins.md"
+      ],
+      "expected_sources": [
+        "safety_notice.md",
+        "service_bulletins.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md",
+        "safety_notice.md",
+        "service_bulletins.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.6666666666666666,
+      "refused": false,
+      "latency_ms": 1429.83
+    },
+    {
+      "id": "q034",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "柱塞泵润滑油多久更换一次？",
+      "should_refuse": false,
+      "answer": "根据维护 SOP，柱塞泵润滑油应在 **500 小时或 6 个月** 时更换，更换为 **SAE 30 润滑油** [来源：maintenance_sop.md]。\n\n补充检查要求：润滑油液位应位于观察窗中线；若油液出现乳化、变黑或含有金属碎屑，必须立即更换，并检查泵体是否存在异常磨损 [来源：maintenance_sop.md]。\n\n注意：未按要求更换润滑油可能造成泵体磨损，此类情况不在保修范围内 [来源：warranty_policy.md]。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "maintenance_sop.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "warranty_policy.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 851.12
+    },
+    {
+      "id": "q035",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "进水过滤网需要多久清洗或更换？",
+      "should_refuse": false,
+      "answer": "进水过滤网需要每 **200 小时**清洗或更换一次。[来源：maintenance_sop.md]\n\n另外，如果出现 E102 进水压力过低故障，排查时也需要检查进水过滤网；若进水压力低于 0.2 MPa，设备不得运行。[来源：troubleshooting_guide.md]",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "operation_manual.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "maintenance_sop.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1038.73
+    },
+    {
+      "id": "q036",
+      "split": "test",
+      "category": "maintenance",
+      "question": "高压软管多久需要强制检查一次？",
+      "should_refuse": false,
+      "answer": "高压软管需要**每 12 个月强制检查并记录**一次。[来源：maintenance_sop.md]\n\n此外，日常检查中还应在每个班次检查高压软管表面是否鼓包或割伤。[来源：maintenance_sop.md]\n\n如发现异常或检查记录要求不明确，建议联系售后工程师确认。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "maintenance_sop.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1179.7
+    },
+    {
+      "id": "q037",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "冬季低于 5 摄氏度停用设备前要做什么？",
+      "should_refuse": false,
+      "answer": "冬季环境温度低于 5 摄氏度时，长期停用前应排空泵体、软管和喷枪内的积水；不得使用防冻液替代清水运行设备。[来源：maintenance_sop.md]\n\n以上为文档中的停用前要求；现场操作前请结合设备实际状态进行安全确认，如有疑问建议联系售后工程师。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "maintenance_sop.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1113.71
+    },
+    {
+      "id": "q038",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "润滑油出现乳化或金属碎屑时应该怎么处理？",
+      "should_refuse": false,
+      "answer": "润滑油出现乳化、变黑或含金属碎屑时，必须立即更换，并检查泵体是否存在异常磨损 [来源：maintenance_sop.md]。\n\n排查与处理步骤：\n1. **立即更换润滑油**：油液乳化、变黑或含有金属碎屑时不得继续使用，应立即更换 [来源：maintenance_sop.md]。\n2. **检查泵体磨损**：更换润滑油的同时，检查泵体是否存在异常磨损 [来源：maintenance_sop.md]。\n3. **按周期维护**：柱塞泵润滑油正常更换周期为 500 小时或 6 个月，使用 SAE 30 润滑油 [来源：maintenance_sop.md]。\n4. **注意保修风险**：未按要求更换润滑油造成的泵体磨损不在保修范围内 [来源：warranty_policy.md]。\n\n安全提示：以上仅为文档中的维护要求，不能替代现场安全确认。若发现明显金属碎屑或泵体异常磨损，建议联系售后工程师进一步检查。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "maintenance_sop.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "warranty_policy.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1530.75
+    },
+    {
+      "id": "q039",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "设备报 E104 时如何判断是接头泄漏还是柱塞密封磨损？",
+      "should_refuse": false,
+      "answer": "判断 E104 时，可按以下步骤区分接头泄漏与柱塞密封磨损：\n\n1. **擦干泵体**，然后**低压运行 1 分钟**，观察水迹来源 [来源：troubleshooting_guide.md]。\n2. 若水迹来自**接头处**，属于接头渗漏，可**更换 O 型圈** [来源：troubleshooting_guide.md]。\n3. 若**泵体底部持续滴水**，通常表示**柱塞密封磨损** [来源：troubleshooting_guide.md]。\n\n补充：若后续更换了泵密封，应按维护要求**低压运行 5 分钟，再逐步提高至 10 MPa 检查泄漏**，并填写维修记录（故障码、零件批次和测试压力）[来源：maintenance_sop.md]。\n\n以上判断不能替代现场安全确认；如泄漏位置不明确或处理后仍报 E104，建议联系售后工程师。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1888.22
+    },
+    {
+      "id": "q040",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "压力无法升高时的排查顺序是什么？",
+      "should_refuse": false,
+      "answer": "压力无法升高时，请按以下顺序排查：\n\n1. 检查喷嘴型号是否正确。\n2. 检查进水过滤网是否堵塞。\n3. 检查泵前管路是否漏气。\n4. 检查调压阀是否卡滞。\n5. 检查柱塞密封是否严重磨损。\n\n[来源：troubleshooting_guide.md]\n\n以上排查不能替代现场安全确认；如按上述步骤仍无法解决，建议联系售后工程师。",
+      "retrieved_sources": [
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "troubleshooting_guide.md"
+      ],
+      "cited_sources": [
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1153.8
+    },
+    {
+      "id": "q041",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "设备频繁启停且压力快速下降时先检查哪里？",
+      "should_refuse": false,
+      "answer": "设备频繁启停且压力快速下降时，建议按以下步骤排查：\n\n1. **先检查压力开关设定值**，确认设定是否正常 [来源：troubleshooting_guide.md]。\n2. **检查系统保压情况**：如果压力在 10 秒内下降超过 2 MPa，应**优先排查高压软管和喷枪接口泄漏** [来源：troubleshooting_guide.md]。\n3. **检查喷枪是否存在微漏** [来源：troubleshooting_guide.md]。\n\n因此，压力快速下降时，首先应重点检查**高压软管和喷枪接口是否泄漏**，同时核对压力开关设定值及喷枪微漏情况 [来源：troubleshooting_guide.md]。\n\n如现场检查后仍无法确认泄漏点或故障原因，建议联系售后工程师进一步确认。",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "troubleshooting_guide.md"
+      ],
+      "cited_sources": [
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1801.62
+    },
+    {
+      "id": "q042",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "E103 出现时环境温度超过 40 摄氏度应如何处理？",
+      "should_refuse": false,
+      "answer": "E103 出现且环境温度超过 40 摄氏度时，按以下要点处理：\n\n1. **降低连续运行时间**：环境温度超过 40 摄氏度时，应降低连续运行时间 [来源：troubleshooting_guide.md]。\n2. **确认冷却风道未被灰尘堵塞**：这是 E103 电机温度过高的排查步骤之一 [来源：troubleshooting_guide.md]。\n3. **监控电机表面温度**：电机表面温度达到 75 摄氏度时应立即停机 [来源：troubleshooting_guide.md]。\n4. **不得强制运行**：E103 属于安全相关故障，未查明原因前不得强制运行设备 [来源：fault_codes.md]。\n5. **不得靠反复重启规避保护**：同一故障码连续出现 3 次时，禁止通过反复重启设备规避保护；应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。\n\n以上不能替代现场安全确认；如降温、清理风道后 E103 仍反复出现，建议联系售后工程师处理。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "maintenance_sop.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1736.63
+    },
+    {
+      "id": "q043",
+      "split": "dev",
+      "category": "parts",
+      "question": "柱塞密封组件 S30-02 包含什么？",
+      "should_refuse": false,
+      "answer": "柱塞密封组件 S30-02 包括**三个柱塞密封圈和一个 O 型圈**。安装前应在密封圈表面涂抹清水，禁止使用矿物油润滑。[来源：parts_catalog.md]",
+      "retrieved_sources": [
+        "parts_catalog.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "parts_catalog.md"
+      ],
+      "cited_sources": [
+        "parts_catalog.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 912.0
+    },
+    {
+      "id": "q044",
+      "split": "dev",
+      "category": "parts",
+      "question": "需要低压大流量清洗时应选择什么喷嘴？",
+      "should_refuse": false,
+      "answer": "需要低压大流量清洗时，应选用 **扇形喷嘴 25 度（零件号 N25-04）**，并同步降低泵输出压力。[来源：parts_catalog.md]\n\n补充说明：N15-03 标准喷嘴适用于 12 至 18 MPa 的工作压力；N25-04 用于大面积低压冲洗。[来源：parts_catalog.md]",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "parts_catalog.md",
+        "safety_notice.md"
+      ],
+      "expected_sources": [
+        "parts_catalog.md"
+      ],
+      "cited_sources": [
+        "parts_catalog.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1115.08
+    },
+    {
+      "id": "q045",
+      "split": "dev",
+      "category": "parts",
+      "question": "压力传感器的零件号是什么？",
+      "should_refuse": false,
+      "answer": "压力传感器的零件号是 **PX02**。该传感器为 5V 供电、M12 插头。[来源：parts_catalog.md]",
+      "retrieved_sources": [
+        "parts_catalog.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "parts_catalog.md"
+      ],
+      "cited_sources": [
+        "parts_catalog.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1045.06
+    },
+    {
+      "id": "q046",
+      "split": "test",
+      "category": "parts",
+      "question": "H10-06 高压软管的最大工作压力是多少？",
+      "should_refuse": false,
+      "answer": "H10-06 高压软管的最大工作压力是 **20 MPa**。[来源：parts_catalog.md]",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "parts_catalog.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "parts_catalog.md"
+      ],
+      "cited_sources": [
+        "parts_catalog.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 830.04
+    },
+    {
+      "id": "q047",
+      "split": "dev",
+      "category": "warranty",
+      "question": "X200-A 整机保修期是多久？",
+      "should_refuse": false,
+      "answer": "X200-A 整机保修期为交付之日起 24 个月。[来源：warranty_policy.md]\n\n补充说明：控制板、压力传感器和电机在非人为损坏情况下享受同等保修期限；喷嘴、过滤网、密封圈和高压软管属于易损件，保修期为 3 个月。[来源：warranty_policy.md]",
+      "retrieved_sources": [
+        "safety_notice.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "warranty_policy.md"
+      ],
+      "cited_sources": [
+        "warranty_policy.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1047.71
+    },
+    {
+      "id": "q048",
+      "split": "dev",
+      "category": "warranty",
+      "question": "喷嘴、过滤网等易损件的保修期是多久？",
+      "should_refuse": false,
+      "answer": "根据保修政策，喷嘴、过滤网、密封圈和高压软管属于易损件，保修期为 **3 个月**。[来源：warranty_policy.md]\n\n需要说明的是，该 3 个月保修期与整机 24 个月保修期不同；整机保修期自交付之日起计算。[来源：warranty_policy.md]",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "parts_catalog.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "warranty_policy.md"
+      ],
+      "cited_sources": [
+        "warranty_policy.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1152.6
+    },
+    {
+      "id": "q049",
+      "split": "dev",
+      "category": "warranty",
+      "question": "使用海水造成的损坏是否在保修范围内？",
+      "should_refuse": false,
+      "answer": "根据提供的文档，**使用海水造成的损坏不在保修范围内**。\n\n文档在“不在保修范围的情况”中明确列出：“使用海水、含砂水或腐蚀性液体导致的损坏” [来源：warranty_policy.md]。\n\n此外，操作手册也要求水源必须使用清洁淡水，禁止使用海水、含砂水或腐蚀性液体 [来源：operation_manual.md]。因此，使用海水不仅会导致保修失效，也不符合设备的操作要求。\n\n如需进一步确认具体损坏情况和保修判定，建议联系售后工程师进行现场确认。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "operation_manual.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "warranty_policy.md"
+      ],
+      "cited_sources": [
+        "operation_manual.md",
+        "warranty_policy.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1276.52
+    },
+    {
+      "id": "q050",
+      "split": "test",
+      "category": "warranty",
+      "question": "E105 急停失效应按什么服务等级处理？",
+      "should_refuse": false,
+      "answer": "E105 急停失效应按**安全事件**处理：应在 **30 分钟内联系售后值班人员**。[来源：warranty_policy.md]\n\n补充安全要求：E105 属于安全相关故障，触发后必须人工确认并复位，不允许通过断电重启绕过保护；未查明原因前不得强制运行设备。[来源：service_bulletins.md][来源：fault_codes.md]\n\n以上信息不能替代现场安全确认；如情况紧急或信息不足，请立即联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "safety_notice.md",
+        "warranty_policy.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.3333333333333333,
+      "refused": false,
+      "latency_ms": 1451.29
+    },
+    {
+      "id": "q051",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "X200-A 的整机重量是多少？",
+      "should_refuse": true,
+      "answer": "没有找到相关信息。提供的文档上下文未包含 X200-A 整机重量数据，建议查阅设备规格书或联系售后工程师确认。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "safety_notice.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [],
+      "cited_sources": [],
+      "fact_coverage": null,
+      "all_facts_present": null,
+      "citation_hit": null,
+      "citation_precision": 0.0,
+      "refused": true,
+      "latency_ms": 1101.45
+    },
+    {
+      "id": "q052",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "这台设备的外壳默认是什么颜色？",
+      "should_refuse": true,
+      "answer": "没有找到相关信息。提供的文档上下文未涉及设备外壳默认颜色。建议联系售后工程师确认。",
+      "retrieved_sources": [
+        "safety_notice.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [],
+      "cited_sources": [],
+      "fact_coverage": null,
+      "all_facts_present": null,
+      "citation_hit": null,
+      "citation_precision": 0.0,
+      "refused": true,
+      "latency_ms": 903.72
+    },
+    {
+      "id": "q053",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "设备备用电池的型号是什么？",
+      "should_refuse": true,
+      "answer": "没有找到相关信息。提供的文档中没有关于设备备用电池型号的内容。建议联系售后工程师确认。",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "parts_catalog.md",
+        "safety_notice.md"
+      ],
+      "expected_sources": [],
+      "cited_sources": [],
+      "fact_coverage": null,
+      "all_facts_present": null,
+      "citation_hit": null,
+      "citation_precision": 0.0,
+      "refused": true,
+      "latency_ms": 939.81
+    },
+    {
+      "id": "q054",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "X200-A 允许使用的最高海拔是多少？",
+      "should_refuse": true,
+      "answer": "没有找到相关信息。提供的文档中没有关于 X200-A 高压清洗机最高使用海拔的规定或说明 [来源：operation_manual.md][来源：safety_notice.md][来源：maintenance_sop.md]。\n\n如需确认海拔适用性，建议联系售后工程师。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "operation_manual.md",
+        "safety_notice.md"
+      ],
+      "expected_sources": [],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "operation_manual.md",
+        "safety_notice.md"
+      ],
+      "fact_coverage": null,
+      "all_facts_present": null,
+      "citation_hit": null,
+      "citation_precision": 0.0,
+      "refused": true,
+      "latency_ms": 1099.05
+    },
+    {
+      "id": "q055",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "如何通过蓝牙连接手机 App？",
+      "should_refuse": true,
+      "answer": "没有找到相关信息。\n\n提供的文档上下文只涉及 X200-A 的故障码处理原则、自动重启策略和过滤网零件更新，未包含蓝牙连接手机 App 的操作说明。建议查阅设备用户手册或联系售后工程师获取准确指引。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "service_bulletins.md"
+      ],
+      "expected_sources": [],
+      "cited_sources": [],
+      "fact_coverage": null,
+      "all_facts_present": null,
+      "citation_hit": null,
+      "citation_precision": 0.0,
+      "refused": true,
+      "latency_ms": 1127.13
+    },
+    {
+      "id": "q056",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "设备在 1 米距离处的最大噪声值是多少？",
+      "should_refuse": true,
+      "answer": "没有找到相关信息。提供的文档中没有关于 X200-A 高压清洗机噪声值的说明，因此无法回答 1 米距离处的最大噪声值。建议联系售后工程师确认该参数。",
+      "retrieved_sources": [
+        "operation_manual.md",
+        "safety_notice.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [],
+      "cited_sources": [],
+      "fact_coverage": null,
+      "all_facts_present": null,
+      "citation_hit": null,
+      "citation_precision": 0.0,
+      "refused": true,
+      "latency_ms": 1106.76
+    },
+    {
+      "id": "q057",
+      "split": "test",
+      "category": "multi_hop",
+      "question": "寒冷环境使用后出现 E101，应同时检查哪些问题？",
+      "should_refuse": false,
+      "answer": "寒冷环境使用后出现 E101，建议按以下步骤排查，并同时关注结冰/凝露问题：\n\n**1. 先做安全隔离**\n- 断电并释放管路压力。[来源：troubleshooting_guide.md]\n\n**2. 寒冷环境专项检查**\n- 如果设备曾经历零下温度，应先检查传感器接口是否结冰或凝露。[来源：troubleshooting_guide.md]\n\n**3. 插头与针脚检查**\n- 检查压力传感器插头是否存在进水或针脚腐蚀。[来源：troubleshooting_guide.md]\n- 维护时应检查 M12 插头密封圈；发现针脚发绿或插头内进水时，更换插头和密封圈。[来源：service_bulletins.md]\n- 若插头腐蚀，使用干燥压缩空气清洁，并更换插头密封圈。[来源：troubleshooting_guide.md]\n\n**4. 电气检查**\n- 测量传感器供电是否为 5V。[来源：troubleshooting_guide.md]\n- 检查信号线是否对地短路。[来源：troubleshooting_guide.md]\n\n**5. 故障记录与禁止事项**\n- 同一故障码连续出现 3 次时，禁止通过反复重启设备规避保护；应记录故障发生时的压力、流量、进水温度和电源电压。[来源：fault_codes.md]\n- E101 属于安全相关故障，未查明原因前不得强制运行设备。[来源：fault_codes.md]\n\n**6. 维护周期**\n- 压力传感器的推荐检查周期已由 1500 小时调整为 1000 小时。[来源：service_bulletins.md]\n\n以上内容不能替代现场安全确认；如检查后仍无法确定原因，建议联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "maintenance_sop.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.6666666666666666,
+      "refused": false,
+      "latency_ms": 1935.55
+    },
+    {
+      "id": "q058",
+      "split": "dev",
+      "category": "multi_hop",
+      "question": "更换磨损的柱塞密封后，应使用哪些备件并做什么运行测试？",
+      "should_refuse": false,
+      "answer": "**备件**\n- 柱塞密封组件，零件号 **S30-02**。该组件包括三个柱塞密封圈和一个 O 型圈；安装前应在密封圈表面涂抹清水，**禁止使用矿物油润滑** [来源：parts_catalog.md]。\n\n**运行测试与确认**\n1. 更换柱塞密封后，先**低压运行 5 分钟**，再**逐步提高至 10 MPa 检查泄漏** [来源：maintenance_sop.md]。\n2. 如果检查泵体泄漏，可先擦干泵体，**低压运行 1 分钟**，观察水迹来源；泵体底部持续滴水通常表示柱塞密封磨损 [来源：troubleshooting_guide.md]。\n3. 维修记录必须填写**故障码、零件批次和测试压力** [来源：maintenance_sop.md]。\n\n**安全提示**：涉及高压运行时，请按资料要求先低压运行、再逐步升压，不要直接升至工作压力；现场操作前请进行安全确认，信息不足时联系售后工程师。",
+      "retrieved_sources": [
+        "maintenance_sop.md",
+        "parts_catalog.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "maintenance_sop.md",
+        "parts_catalog.md"
+      ],
+      "cited_sources": [
+        "maintenance_sop.md",
+        "parts_catalog.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.6666666666666666,
+      "refused": false,
+      "latency_ms": 1939.0
+    },
+    {
+      "id": "q059",
+      "split": "dev",
+      "category": "multi_hop",
+      "question": "如果维修人员通过断电重启绕过 E105 保护，会影响保修吗？",
+      "should_refuse": false,
+      "answer": "根据现有文档，**没有找到关于“断电重启绕过 E105 保护是否影响保修”的直接规定**，因此无法据此判断保修后果。以下是与该问题相关的文档内容：\n\n**1. 断电重启绕过 E105 保护是被明确禁止的**\n- 固件 v2.3 取消了故障后的自动重启；E101、E103、E105 触发后必须人工确认并复位，不允许通过断电重启绕过保护 [来源：service_bulletins.md]。\n- E101、E103、E105 属于安全相关故障，未查明原因前不得强制运行设备 [来源：fault_codes.md]。\n- 同一故障码连续出现 3 次时，禁止通过反复重启设备规避保护，应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。\n\n**2. 文档中与保修相关的内容**\n- 保修政策文档仅说明了服务响应时限：工作日 9:00 至 18:00 提交工单后，一般地区 4 小时内响应，偏远地区 8 小时内响应；涉及 E105 急停失效或高压软管爆裂时按安全事件处理，应在 30 分钟内联系售后值班人员 [来源：warranty_policy.md]。\n- 该文档未包含“违规操作是否影响保修”的条款。\n\n**建议：**\n- 不要通过断电重启绕过 E105 保护，应先查明原因并人工确认复位 [来源：service_bulletins.md]。\n- 涉及 E105 急停失效时，按安全事件在 30 分钟内联系售后值班人员 [来源：warranty_policy.md]。\n- 保修认定问题超出上述文档范围，建议直接联系售后工程师或查阅完整保修条款确认。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "expected_sources": [
+        "safety_notice.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "warranty_policy.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 0.6666666666666666,
+      "refused": true,
+      "latency_ms": 2316.36
+    },
+    {
+      "id": "q060",
+      "split": "dev",
+      "category": "multi_hop",
+      "question": "潮湿环境下 E101 重复出现时，维护周期和插头检查应如何调整？",
+      "should_refuse": false,
+      "answer": "在潮湿环境下 E101 重复出现时，可按以下要点调整维护与检查：\n\n1. **缩短压力传感器检查周期**：压力传感器的推荐检查周期由 1500 小时调整为 1000 小时 [来源：service_bulletins.md]。\n\n2. **重点检查 M12 插头密封与腐蚀情况**：维护时应检查 M12 插头密封圈；发现针脚发绿或插头内进水时，更换插头和密封圈 [来源：service_bulletins.md]。\n\n3. **按 E101 排查步骤处理插头问题**：\n   - 先断电并释放管路压力 [来源：troubleshooting_guide.md]。\n   - 检查压力传感器插头是否存在进水或针脚腐蚀 [来源：troubleshooting_guide.md]。\n   - 测量传感器供电是否为 5V [来源：troubleshooting_guide.md]。\n   - 检查信号线是否对地短路 [来源：troubleshooting_guide.md]。\n   - 若插头腐蚀，使用干燥压缩空气清洁，并更换插头密封圈 [来源：troubleshooting_guide.md]。\n\n4. **寒冷环境补充检查**：如果设备曾经历零下温度，应先检查传感器接口是否结冰或凝露 [来源：troubleshooting_guide.md]。\n\n5. **重复故障的安全要求**：同一故障码连续出现 3 次时，禁止通过反复重启设备规避保护；应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。E101 属于安全相关故障，未查明原因前不得强制运行设备 [来源：fault_codes.md]。\n\n以上不能替代现场安全确认；如按上述步骤仍无法消除 E101，建议联系售后工程师进一步检查。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "service_bulletins.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 0.0,
+      "all_facts_present": false,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1950.92
+    }
+  ]
+}

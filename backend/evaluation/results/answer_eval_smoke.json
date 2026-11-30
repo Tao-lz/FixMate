@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-11-26T05:07:43.737445+00:00",
+  "split": "all",
+  "top_k": 3,
+  "overall": {
+    "samples": 3,
+    "answerable_questions": 3,
+    "unanswerable_questions": 0,
+    "mean_fact_coverage": 1.0,
+    "all_facts_present_rate": 1.0,
+    "citation_hit_rate": 1.0,
+    "mean_citation_precision": 0.8333,
+    "unanswerable_refusal_rate": 0.0,
+    "p95_latency_ms": 1260.17
+  },
+  "details": [
+    {
+      "id": "q001",
+      "split": "test",
+      "category": "fault_code",
+      "question": "X200-A 出现 E101 故障码代表什么？",
+      "should_refuse": false,
+      "answer": "E101 表示**压力传感器信号异常**。首要检查项目为：传感器插头、线束和压力传感器供电 [来源：fault_codes.md]。\n\n需要注意：E101 属于安全相关故障，未查明原因前不得强制运行设备 [来源：fault_codes.md]。如果同一故障码连续出现 3 次，禁止通过反复重启设备规避保护，应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。\n\n以上排查不能替代现场安全确认；如信息不足或故障无法定位，建议联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 2552.46
+    },
+    {
+      "id": "q002",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E102 故障应该优先检查什么？",
+      "should_refuse": false,
+      "answer": "E102 表示“进水压力过低”，首要检查项目是：**供水压力、进水阀门和过滤网** [来源：fault_codes.md]。\n\n排查时可按以下顺序进行：\n1. 检查供水压力是否正常。\n2. 检查进水阀门是否处于正常开启状态。\n3. 检查过滤网是否堵塞。\n\n补充说明：如果同一故障码连续出现 3 次，禁止通过反复重启设备规避保护，应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。以上信息不能替代现场安全确认；如排查后仍无法确定原因，建议联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 1.0,
+      "refused": false,
+      "latency_ms": 1260.17
+    },
+    {
+      "id": "q003",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "设备显示 E103 是什么意思？",
+      "should_refuse": false,
+      "answer": "设备显示 **E103 表示“电机温度过高”** [来源：troubleshooting_guide.md]。\n\n排查与安全注意事项：\n1. 确认冷却风道没有被灰尘堵塞 [来源：troubleshooting_guide.md]。\n2. 环境温度超过 40 摄氏度时，应降低连续运行时间 [来源：troubleshooting_guide.md]。\n3. 电机表面温度达到 75 摄氏度时应立即停机 [来源：troubleshooting_guide.md]。\n4. E103 属于安全相关故障，未查明原因前不得强制运行设备 [来源：fault_codes.md]。\n5. 同一故障码连续出现 3 次时，禁止通过反复重启设备规避保护；应记录故障发生时的压力、流量、进水温度和电源电压 [来源：fault_codes.md]。\n\n以上信息不能替代现场安全确认；如按上述步骤仍无法查明原因，建议联系售后工程师。",
+      "retrieved_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "expected_sources": [
+        "fault_codes.md"
+      ],
+      "cited_sources": [
+        "fault_codes.md",
+        "troubleshooting_guide.md"
+      ],
+      "fact_coverage": 1.0,
+      "all_facts_present": true,
+      "citation_hit": true,
+      "citation_precision": 0.5,
+      "refused": false,
+      "latency_ms": 1181.55
+    }
+  ]
+}

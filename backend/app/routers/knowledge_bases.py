@@ -3,15 +3,10 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..models.user import User
-from ..schemas.knowledge_base import KnowledgeBaseCreate, KnowledgeBaseUpdate, KnowledgeBaseResponse
-from ..schemas.user import UserResponse
-from ..services.auth_service import get_current_user
-from ..services.knowledge_base_service import (
-    get_knowledge_bases,
-    get_knowledge_base,
-    create_knowledge_base,
-    update_knowledge_base,
-    delete_knowledge_base
+from ..schemas.knowledge_base import (
+    KnowledgeBaseCreate,
+    KnowledgeBaseResponse,
+    KnowledgeBaseUpdate,
 )
 from ..services.auth_service import get_current_user
 from ..services import knowledge_base_service

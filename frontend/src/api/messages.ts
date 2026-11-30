@@ -1,7 +1,10 @@
 import request from './index'
 import type {
+  FeedbackIssue,
   Message,
   MessageCreate,
+  MessageFeedback,
+  MessageFeedbackCreate,
   MessageStreamResponse
 } from '../type/types'
 
@@ -107,4 +110,34 @@ export async function sendMessageStream(
       )
     }
   }
+}
+
+export async function saveMessageFeedback(
+  messageId: number,
+  data: MessageFeedbackCreate
+): Promise<MessageFeedback> {
+  const response = await request.put<MessageFeedback>(
+    `/messages/${messageId}/feedback`,
+    data
+  )
+
+  return response.data
+}
+
+export async function deleteMessageFeedback(
+  messageId: number
+): Promise<void> {
+  await request.delete(`/messages/${messageId}/feedback`)
+}
+
+export async function getFeedbackIssues(
+  knowledgeBaseId: number,
+  limit = 50
+): Promise<FeedbackIssue[]> {
+  const response = await request.get<FeedbackIssue[]>(
+    `/knowledge-bases/${knowledgeBaseId}/feedback-issues`,
+    { params: { limit } }
+  )
+
+  return response.data
 }

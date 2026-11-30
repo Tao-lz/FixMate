@@ -8,9 +8,11 @@ backend/venv/
 backend/__pycache__/
 **/*.pyc
 backend/app.db
+backend/app.db.bak-*
 
 # 上传文件与向量数据库
 backend/uploads/
+backend/evaluation/.cache/
 
 # 前端依赖与构建产物
 node_modules/
@@ -23,3 +25,8 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+# skill
+.trae/
+
+# Local design review artifacts
+.impeccable/

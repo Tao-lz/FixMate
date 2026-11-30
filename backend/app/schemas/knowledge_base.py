@@ -1,24 +1,75 @@
-from pydantic import BaseModel
 from datetime import datetime
+from typing import Literal
 
-# 创建知识库
+from pydantic import BaseModel, ConfigDict, Field
+
+
+LifecycleStatus = Literal["draft", "active", "archived"]
+
+
 class KnowledgeBaseCreate(BaseModel):
-    name:str
-    description:str = ""# 简介，不传默认为空字符串
+    name: str = Field(min_length=1, max_length=100)
+    description: str = Field(default="", max_length=2000)
 
-# 修改知识库
+    equipment_name: str = Field(default="", max_length=100)
+    equipment_model: str = Field(
+        default="未标注",
+        max_length=100,
+    )
+    firmware_version: str = Field(
+        default="未标注",
+        max_length=50,
+    )
+    manual_revision: str = Field(
+        default="未标注",
+        max_length=50,
+    )
+    lifecycle_status: LifecycleStatus = "active"
+
+
 class KnowledgeBaseUpdate(BaseModel):
-    name:str | None= None
-    description:str | None= None# 设为None可以选择传不传参数
+    name: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=100,
+    )
+    description: str | None = Field(
+        default=None,
+        max_length=2000,
+    )
 
-# 知识库响应模型
+    equipment_name: str | None = Field(
+        default=None,
+        max_length=100,
+    )
+    equipment_model: str | None = Field(
+        default=None,
+        max_length=100,
+    )
+    firmware_version: str | None = Field(
+        default=None,
+        max_length=50,
+    )
+    manual_revision: str | None = Field(
+        default=None,
+        max_length=50,
+    )
+    lifecycle_status: LifecycleStatus | None = None
+
+
 class KnowledgeBaseResponse(BaseModel):
     id: int
     name: str
     description: str
+
+    equipment_name: str
+    equipment_model: str
+    firmware_version: str
+    manual_revision: str
+    lifecycle_status: LifecycleStatus
+
     user_id: int
     created_at: datetime
     updated_at: datetime | None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

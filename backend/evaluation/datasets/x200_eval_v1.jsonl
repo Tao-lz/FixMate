@@ -1,0 +1,60 @@
+{"id":"q001","category":"fault_code","difficulty":"easy","question":"X200-A 出现 E101 故障码代表什么？","relevant_docs":["fault_codes"],"gold_facts":["压力传感器信号异常"],"should_refuse":false}
+{"id":"q002","category":"fault_code","difficulty":"easy","question":"E102 故障应该优先检查什么？","relevant_docs":["fault_codes"],"gold_facts":["进水压力、进水阀门和过滤网"],"should_refuse":false}
+{"id":"q003","category":"fault_code","difficulty":"easy","question":"设备显示 E103 是什么意思？","relevant_docs":["fault_codes"],"gold_facts":["电机温度过高"],"should_refuse":false}
+{"id":"q004","category":"fault_code","difficulty":"easy","question":"E104 故障码通常对应什么问题？","relevant_docs":["fault_codes"],"gold_facts":["泵体高压侧泄漏"],"should_refuse":false}
+{"id":"q005","category":"fault_code","difficulty":"easy","question":"E105 故障码的触发原因是什么？","relevant_docs":["fault_codes"],"gold_facts":["急停按钮已触发"],"should_refuse":false}
+{"id":"q006","category":"fault_code","difficulty":"easy","question":"E106 应该检查哪些通信线？","relevant_docs":["fault_codes"],"gold_facts":["CAN-H 和 CAN-L"],"should_refuse":false}
+{"id":"q007","category":"fault_code","difficulty":"easy","question":"E201 对应哪个泵部件的故障？","relevant_docs":["fault_codes"],"gold_facts":["柱塞泵密封磨损"],"should_refuse":false}
+{"id":"q008","category":"fault_code","difficulty":"easy","question":"E202 故障码如何处理？","relevant_docs":["fault_codes"],"gold_facts":["拆卸喷嘴并清水反向冲洗"],"should_refuse":false}
+{"id":"q009","category":"fault_code","difficulty":"easy","question":"系统提示 E203 时首先做什么？","relevant_docs":["fault_codes"],"gold_facts":["补水并检查液位传感器"],"should_refuse":false}
+{"id":"q010","category":"fault_code","difficulty":"easy","question":"E204 是什么故障？","relevant_docs":["fault_codes"],"gold_facts":["直流母线过压"],"should_refuse":false}
+{"id":"q011","category":"fault_code","difficulty":"easy","question":"E205 故障应该检查什么？","relevant_docs":["fault_codes"],"gold_facts":["供电缺相和接触器"],"should_refuse":false}
+{"id":"q012","category":"fault_code","difficulty":"easy","question":"E206 电机过载可能与哪些问题有关？","relevant_docs":["fault_codes"],"gold_facts":["泵体卡滞和热继电器"],"should_refuse":false}
+{"id":"q013","category":"fault_code","difficulty":"easy","question":"E301 表示什么传感器异常？","relevant_docs":["fault_codes"],"gold_facts":["温度传感器断线"],"should_refuse":false}
+{"id":"q014","category":"fault_code","difficulty":"easy","question":"显示 E302 时应保存什么资料？","relevant_docs":["fault_codes"],"gold_facts":["保存故障日志并更换控制板"],"should_refuse":false}
+{"id":"q015","category":"fault_code","difficulty":"easy","question":"E303 故障需要检查哪条连接线？","relevant_docs":["fault_codes"],"gold_facts":["显示板通信排线"],"should_refuse":false}
+{"id":"q016","category":"service_bulletin","difficulty":"medium","question":"潮湿环境中的 E101 为什么可能需要更换传感器插头？","relevant_docs":["service_bulletins","fault_codes"],"gold_facts":["插头针脚腐蚀、密封圈失效"],"should_refuse":false}
+{"id":"q017","category":"service_bulletin","difficulty":"easy","question":"压力传感器推荐检查周期从多少小时调整为多少小时？","relevant_docs":["service_bulletins"],"gold_facts":["1500 小时调整为 1000 小时"],"should_refuse":false}
+{"id":"q018","category":"service_bulletin","difficulty":"easy","question":"固件 v2.3 是否允许故障后自动重启？","relevant_docs":["service_bulletins"],"gold_facts":["取消自动重启，必须人工确认"],"should_refuse":false}
+{"id":"q019","category":"parts","difficulty":"easy","question":"旧过滤网 F20-00 应替换成什么零件号？","relevant_docs":["service_bulletins","parts_catalog"],"gold_facts":["F20-01"],"should_refuse":false}
+{"id":"q020","category":"operation","difficulty":"easy","question":"X200-A 的最大工作压力是多少？","relevant_docs":["operation_manual"],"gold_facts":["18 MPa"],"should_refuse":false}
+{"id":"q021","category":"operation","difficulty":"easy","question":"X200-A 的最大流量是多少？","relevant_docs":["operation_manual"],"gold_facts":["15 L/min"],"should_refuse":false}
+{"id":"q022","category":"operation","difficulty":"easy","question":"设备允许的进水温度范围是多少？","relevant_docs":["operation_manual"],"gold_facts":["5 至 60 摄氏度"],"should_refuse":false}
+{"id":"q023","category":"operation","difficulty":"easy","question":"X200-A 的额定电压和允许波动范围是什么？","relevant_docs":["operation_manual"],"gold_facts":["三相 380V，允许 ±10%"],"should_refuse":false}
+{"id":"q024","category":"operation","difficulty":"easy","question":"进水压力应保持在什么范围？","relevant_docs":["operation_manual"],"gold_facts":["0.2 至 0.6 MPa"],"should_refuse":false}
+{"id":"q025","category":"operation","difficulty":"easy","question":"X200-A 连续运行多久后需要停机冷却？","relevant_docs":["operation_manual"],"gold_facts":["连续运行 2 小时后停机冷却 20 分钟"],"should_refuse":false}
+{"id":"q026","category":"operation","difficulty":"medium","question":"启动 X200-A 时为什么要先排空管路空气？","relevant_docs":["operation_manual"],"gold_facts":["启动流程要求扣动喷枪排空空气"],"should_refuse":false}
+{"id":"q027","category":"operation","difficulty":"medium","question":"设备停机时如何释放残余压力？","relevant_docs":["operation_manual","safety_notice"],"gold_facts":["关闭电机和进水阀门后扣动喷枪释放压力"],"should_refuse":false}
+{"id":"q028","category":"operation","difficulty":"easy","question":"清洗一般设备表面时建议压力不超过多少？","relevant_docs":["operation_manual"],"gold_facts":["8 MPa"],"should_refuse":false}
+{"id":"q029","category":"safety","difficulty":"easy","question":"操作高压清洗机需要佩戴哪些防护用品？","relevant_docs":["safety_notice"],"gold_facts":["防飞溅护目镜和防滑手套"],"should_refuse":false}
+{"id":"q030","category":"safety","difficulty":"easy","question":"喷枪可以对着人员或动物喷射吗？","relevant_docs":["safety_notice"],"gold_facts":["严禁对准人员、动物或带电设备"],"should_refuse":false}
+{"id":"q031","category":"safety","difficulty":"medium","question":"更换喷嘴前应执行哪些安全步骤？","relevant_docs":["safety_notice","operation_manual"],"gold_facts":["关闭设备并释放残余压力"],"should_refuse":false}
+{"id":"q032","category":"safety","difficulty":"medium","question":"拆压力传感器前需要采取哪些电气安全措施？","relevant_docs":["safety_notice","troubleshooting_guide"],"gold_facts":["断电、锁定并悬挂警示牌"],"should_refuse":false}
+{"id":"q033","category":"safety","difficulty":"easy","question":"急停按钮触发后设备会自动恢复运行吗？","relevant_docs":["safety_notice","service_bulletins"],"gold_facts":["不会自动恢复，需要人工确认复位"],"should_refuse":false}
+{"id":"q034","category":"maintenance","difficulty":"easy","question":"柱塞泵润滑油多久更换一次？","relevant_docs":["maintenance_sop"],"gold_facts":["500 小时或 6 个月"],"should_refuse":false}
+{"id":"q035","category":"maintenance","difficulty":"easy","question":"进水过滤网需要多久清洗或更换？","relevant_docs":["maintenance_sop"],"gold_facts":["200 小时"],"should_refuse":false}
+{"id":"q036","category":"maintenance","difficulty":"easy","question":"高压软管多久需要强制检查一次？","relevant_docs":["maintenance_sop"],"gold_facts":["每 12 个月"],"should_refuse":false}
+{"id":"q037","category":"maintenance","difficulty":"medium","question":"冬季低于 5 摄氏度停用设备前要做什么？","relevant_docs":["maintenance_sop"],"gold_facts":["排空泵体、软管和喷枪内积水"],"should_refuse":false}
+{"id":"q038","category":"maintenance","difficulty":"medium","question":"润滑油出现乳化或金属碎屑时应该怎么处理？","relevant_docs":["maintenance_sop"],"gold_facts":["立即更换并检查泵体异常磨损"],"should_refuse":false}
+{"id":"q039","category":"troubleshooting","difficulty":"medium","question":"设备报 E104 时如何判断是接头泄漏还是柱塞密封磨损？","relevant_docs":["troubleshooting_guide","fault_codes"],"gold_facts":["擦干后低压运行观察水迹，泵体底部持续滴水通常为柱塞密封磨损"],"should_refuse":false}
+{"id":"q040","category":"troubleshooting","difficulty":"medium","question":"压力无法升高时的排查顺序是什么？","relevant_docs":["troubleshooting_guide"],"gold_facts":["喷嘴、过滤网、泵前漏气、调压阀、柱塞密封"],"should_refuse":false}
+{"id":"q041","category":"troubleshooting","difficulty":"medium","question":"设备频繁启停且压力快速下降时先检查哪里？","relevant_docs":["troubleshooting_guide"],"gold_facts":["高压软管和喷枪接口泄漏"],"should_refuse":false}
+{"id":"q042","category":"troubleshooting","difficulty":"easy","question":"E103 出现时环境温度超过 40 摄氏度应如何处理？","relevant_docs":["troubleshooting_guide","fault_codes"],"gold_facts":["降低连续运行时间"],"should_refuse":false}
+{"id":"q043","category":"parts","difficulty":"easy","question":"柱塞密封组件 S30-02 包含什么？","relevant_docs":["parts_catalog"],"gold_facts":["三个柱塞密封圈和一个 O 型圈"],"should_refuse":false}
+{"id":"q044","category":"parts","difficulty":"medium","question":"需要低压大流量清洗时应选择什么喷嘴？","relevant_docs":["parts_catalog"],"gold_facts":["N25-04，并降低泵输出压力"],"should_refuse":false}
+{"id":"q045","category":"parts","difficulty":"easy","question":"压力传感器的零件号是什么？","relevant_docs":["parts_catalog"],"gold_facts":["PX02"],"should_refuse":false}
+{"id":"q046","category":"parts","difficulty":"easy","question":"H10-06 高压软管的最大工作压力是多少？","relevant_docs":["parts_catalog"],"gold_facts":["20 MPa"],"should_refuse":false}
+{"id":"q047","category":"warranty","difficulty":"easy","question":"X200-A 整机保修期是多久？","relevant_docs":["warranty_policy"],"gold_facts":["24 个月"],"should_refuse":false}
+{"id":"q048","category":"warranty","difficulty":"easy","question":"喷嘴、过滤网等易损件的保修期是多久？","relevant_docs":["warranty_policy"],"gold_facts":["3 个月"],"should_refuse":false}
+{"id":"q049","category":"warranty","difficulty":"easy","question":"使用海水造成的损坏是否在保修范围内？","relevant_docs":["warranty_policy"],"gold_facts":["不在保修范围"],"should_refuse":false}
+{"id":"q050","category":"warranty","difficulty":"medium","question":"E105 急停失效应按什么服务等级处理？","relevant_docs":["warranty_policy","safety_notice"],"gold_facts":["安全事件，30 分钟内联系售后值班人员"],"should_refuse":false}
+{"id":"q051","category":"unanswerable","difficulty":"easy","question":"X200-A 的整机重量是多少？","relevant_docs":[],"gold_facts":[],"should_refuse":true}
+{"id":"q052","category":"unanswerable","difficulty":"easy","question":"这台设备的外壳默认是什么颜色？","relevant_docs":[],"gold_facts":[],"should_refuse":true}
+{"id":"q053","category":"unanswerable","difficulty":"easy","question":"设备备用电池的型号是什么？","relevant_docs":[],"gold_facts":[],"should_refuse":true}
+{"id":"q054","category":"unanswerable","difficulty":"medium","question":"X200-A 允许使用的最高海拔是多少？","relevant_docs":[],"gold_facts":[],"should_refuse":true}
+{"id":"q055","category":"unanswerable","difficulty":"easy","question":"如何通过蓝牙连接手机 App？","relevant_docs":[],"gold_facts":[],"should_refuse":true}
+{"id":"q056","category":"unanswerable","difficulty":"medium","question":"设备在 1 米距离处的最大噪声值是多少？","relevant_docs":[],"gold_facts":[],"should_refuse":true}
+{"id":"q057","category":"multi_hop","difficulty":"hard","question":"寒冷环境使用后出现 E101，应同时检查哪些问题？","relevant_docs":["service_bulletins","troubleshooting_guide","maintenance_sop"],"gold_facts":["插头腐蚀、结冰或凝露、密封圈"],"should_refuse":false}
+{"id":"q058","category":"multi_hop","difficulty":"medium","question":"更换磨损的柱塞密封后，应使用哪些备件并做什么运行测试？","relevant_docs":["parts_catalog","maintenance_sop"],"gold_facts":["S30-02，低压运行 5 分钟后逐步升至 10 MPa"],"should_refuse":false}
+{"id":"q059","category":"multi_hop","difficulty":"hard","question":"如果维修人员通过断电重启绕过 E105 保护，会影响保修吗？","relevant_docs":["safety_notice","warranty_policy","service_bulletins"],"gold_facts":["禁止绕过安全保护，私自绕过可能不在保修范围"],"should_refuse":false}
+{"id":"q060","category":"multi_hop","difficulty":"hard","question":"潮湿环境下 E101 重复出现时，维护周期和插头检查应如何调整？","relevant_docs":["service_bulletins","fault_codes","troubleshooting_guide"],"gold_facts":["传感器每 1000 小时检查，检查针脚腐蚀和密封圈"],"should_refuse":false}

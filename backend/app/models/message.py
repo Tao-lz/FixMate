@@ -16,3 +16,9 @@ class Message(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     conversation = relationship("Conversation", back_populates="messages")
+    feedback = relationship(
+        "MessageFeedback",
+        back_populates="message",
+        uselist=False,
+        cascade="all, delete-orphan",
+    )

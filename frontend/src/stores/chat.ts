@@ -9,12 +9,15 @@ import {
 } from '../api/conversations'
 import {
   getMessages,
+  saveMessageFeedback,
   sendMessageStream
 } from '../api/messages'
 import type {
   Conversation,
   ConversationCreate,
   Message,
+  MessageFeedback,
+  MessageFeedbackCreate,
   ConversationUpdate,
 } from '../type/types'
 
@@ -121,6 +124,7 @@ async function sendStreamMessage(content: string) {
       role: 'user',
       content: normalizedContent,
       sources: [],
+      feedback: null,
       created_at: createdAt
     },
     {
@@ -129,6 +133,7 @@ async function sendStreamMessage(content: string) {
       role: 'assistant',
       content: '',
       sources: [],
+      feedback: null,
       created_at: createdAt
     }
   )
@@ -162,6 +167,26 @@ async function sendStreamMessage(content: string) {
   }
 }
 
+async function submitFeedback(
+  messageId: number,
+  data: MessageFeedbackCreate
+): Promise<MessageFeedback> {
+  const feedback = await saveMessageFeedback(
+    messageId,
+    data
+  )
+
+  const message = messages.value.find(
+    item => item.id === messageId
+  )
+
+  if (message) {
+    message.feedback = feedback
+  }
+
+  return feedback
+}
+
   return {
     conversations,
     selectedId,
@@ -175,6 +200,7 @@ async function sendStreamMessage(content: string) {
     createConversation,
     updateConversation,
     deleteConversation,
+    submitFeedback,
     sendStreamMessage
   }
 })

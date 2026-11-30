@@ -1,4 +1,5 @@
 import logging
+from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
@@ -8,6 +9,7 @@ from sqlalchemy.orm import Session
 from ..models.document import Document
 from ..models.knowledge_base import KnowledgeBase
 from ..rag.vector_store import vector_store_manager
+from ..schemas.document import DocumentCategory
 from ..settings import settings
 from ..utils.file_parser import get_file_type, parse_file
 
@@ -83,12 +85,33 @@ def get_documents(
         .all()
     )
 
+def get_document_content(
+    db:Session,
+    doc_id:int,
+    user_id:int,
+) -> Document:
+    document = (db.query(Document).filter(Document.id == doc_id).first())
+    if not document:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="文档不存在",
+        )
+    get_owned_knowledge_base(db, document.knowledge_base_id, user_id)
+    return document
+
+
+
+
 
 def upload_document(
     db: Session,
     kb_id: int,
     user_id: int,
     file: UploadFile,
+    doc_category: DocumentCategory = "other",
+    version_label: str = "",
+    effective_date: date | None = None,
+    is_active: bool = True,
 ):
     get_owned_knowledge_base(db, kb_id, user_id)
 
@@ -125,6 +148,10 @@ def upload_document(
         file_type=file_type,
         knowledge_base_id=kb_id,
         status="processing",
+        doc_category=doc_category,
+        version_label=version_label.strip(),
+        effective_date=effective_date,
+        is_active=is_active,
         content=content,
     )
 
@@ -144,6 +171,9 @@ def upload_document(
                 "filename": new_document.filename,
                 "knowledge_base_id": kb_id,
                 "content": content,
+                "doc_category": new_document.doc_category,
+                "version_label": new_document.version_label,
+                "is_active": new_document.is_active,
             }
         ])
 
@@ -193,18 +223,17 @@ def delete_document(
         user_id,
     )
 
-    if document.status == "vectorized":
-        try:
-            vector_store_manager.delete_document(document.id)
-        except Exception as exc:
-            logger.exception(
-                "文档 %s 的向量删除失败",
-                document.id,
-            )
-            raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="文档向量删除失败",
-            ) from exc
+    try:
+        vector_store_manager.delete_document(document.id)
+    except Exception as exc:
+        logger.exception(
+            "文档 %s 的向量删除失败",
+            document.id,
+        )
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="文档向量删除失败",
+        ) from exc
 
     Path(document.file_path).unlink(missing_ok=True)
 

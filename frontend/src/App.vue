@@ -4,33 +4,28 @@
 
 <style>
 :root {
-  --el-color-primary: #1f2937;
-  --el-color-primary-light-3: #4b5563;
-  --el-color-primary-light-5: #6b7280;
-  --el-color-primary-light-7: #d1d5db;
-  --el-color-primary-light-8: #e5e7eb;
-  --el-color-primary-light-9: #f3f4f6;
-  --el-color-primary-dark-2: #111827;
-
-  --el-color-success: #10b981;
-  --el-color-warning: #f59e0b;
-  --el-color-danger: #ef4444;
-  --el-color-info: #6b7280;
-
-  --el-border-radius-base: 10px;
+  --el-color-primary: #b94f22;
+  --el-color-primary-light-3: #d27750;
+  --el-color-primary-light-5: #e5a98f;
+  --el-color-primary-light-7: #f0cdbc;
+  --el-color-primary-light-8: #f6ded2;
+  --el-color-primary-light-9: #fcf0e9;
+  --el-color-primary-dark-2: #913b18;
+  --el-color-success: #34795e;
+  --el-color-warning: #a76b1e;
+  --el-color-danger: #b8493d;
+  --el-color-info: #52666c;
+  --el-border-color: #d7ddd6;
+  --el-border-color-light: #e3e7e1;
+  --el-border-color-lighter: #edf0ea;
+  --el-text-color-primary: #1d313a;
+  --el-text-color-regular: #435860;
+  --el-text-color-secondary: #52666c;
+  --el-fill-color-blank: #fffefa;
+  --el-bg-color: #fffefa;
+  --el-bg-color-page: #f3f2ec;
+  --el-border-radius-base: 8px;
   --el-border-radius-small: 6px;
-}
-
-html, body, #app {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  color: #1f2937;
-}
-
-* {
-  box-sizing: border-box;
+  --el-font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
 }
 </style>

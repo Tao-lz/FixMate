@@ -11,7 +11,7 @@ from .routers.documents import router as documents_router
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="技术文档问答助手",
+    title="FixMate 设备售后知识问答与故障排查平台",
     version="1.0.0",
 )
 
@@ -38,4 +38,8 @@ app.include_router(documents_router,prefix="/api/v1",tags=["documents"])
 
 @app.get("/")
 def root():
-    return {"message": "Hello World"}   
+    return {
+        "message": "FixMate API is running",
+        "service": "FixMate",
+        "version": "1.0.0",
+    }

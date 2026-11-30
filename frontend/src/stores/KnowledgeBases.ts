@@ -12,8 +12,11 @@ import {
   getDocuments,
   uploadDocument as uploadDocumentApi
 } from '../api/documents'
+import { getFeedbackIssues } from '../api/messages'
 import type {
   Document,
+  DocumentUploadMetadata,
+  FeedbackIssue,
   KnowledgeBase,
   KnowledgeBaseCreate,
   KnowledgeBaseUpdate
@@ -25,8 +28,10 @@ export const useKnowledgeBaseStore = defineStore(
     const knowledgeBases = ref<KnowledgeBase[]>([])
     const selectedId = ref<number | null>(null)
     const documents = ref<Document[]>([])
+    const feedbackIssues = ref<FeedbackIssue[]>([])
     const loading = ref(false)
     const documentLoading = ref(false)
+    const feedbackLoading = ref(false)
 
     const selectedKnowledgeBase = computed(() => {
       return knowledgeBases.value.find(
@@ -46,7 +51,10 @@ export const useKnowledgeBaseStore = defineStore(
 
     async function selectKnowledgeBase(id: number) {
       selectedId.value = id
-      await fetchDocuments(id)
+      await Promise.all([
+        fetchDocuments(id),
+        fetchFeedbackIssues(id)
+      ])
     }
 
     async function createKnowledgeBase(
@@ -96,7 +104,24 @@ export const useKnowledgeBaseStore = defineStore(
       }
     }
 
-    async function uploadDocument(file: File) {
+    async function fetchFeedbackIssues(
+      knowledgeBaseId: number
+    ) {
+      feedbackLoading.value = true
+
+      try {
+        feedbackIssues.value = await getFeedbackIssues(
+          knowledgeBaseId
+        )
+      } finally {
+        feedbackLoading.value = false
+      }
+    }
+
+    async function uploadDocument(
+      file: File,
+      metadata: DocumentUploadMetadata
+    ) {
       if (selectedId.value === null) {
         throw new Error('请先选择知识库')
       }
@@ -106,7 +131,8 @@ export const useKnowledgeBaseStore = defineStore(
       try {
         const created = await uploadDocumentApi(
           selectedId.value,
-          file
+          file,
+          metadata
         )
         documents.value.unshift(created)
         return created
@@ -128,14 +154,17 @@ export const useKnowledgeBaseStore = defineStore(
       selectedId,
       selectedKnowledgeBase,
       documents,
+      feedbackIssues,
       loading,
       documentLoading,
+      feedbackLoading,
       fetchKnowledgeBases,
       selectKnowledgeBase,
       createKnowledgeBase,
       updateKnowledgeBase,
       deleteKnowledgeBase,
       fetchDocuments,
+      fetchFeedbackIssues,
       uploadDocument,
       deleteDocument
     }

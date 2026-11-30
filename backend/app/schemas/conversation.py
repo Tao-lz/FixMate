@@ -4,7 +4,7 @@ from datetime import datetime
 # 创建对话时校验数据
 class ConversationCreate(BaseModel):
     knowledge_base_id: int
-    title: str = "新对话"
+    title: str = "新对话" # 默认值
 
 # 更新对话标题时校验数据
 class ConversationUpdate(BaseModel):

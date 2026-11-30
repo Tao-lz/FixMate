@@ -5,6 +5,7 @@ from pydantic import (
     ConfigDict,
     Field,
     field_validator,
+    model_validator,
 )
 
 from datetime import datetime
@@ -33,6 +34,55 @@ class MessageCreate(BaseModel):
         return value
 
 
+FeedbackRating = Literal["helpful", "unhelpful"]
+FeedbackReason = Literal[
+    "incorrect",
+    "wrong_citation",
+    "missing_info",
+    "unsafe",
+    "unclear",
+    "other",
+]
+
+
+class MessageFeedbackCreate(BaseModel):
+    rating: FeedbackRating
+    reason: FeedbackReason | None = None
+    comment: str | None = Field(
+        default=None,
+        max_length=1000,
+    )
+
+    @field_validator("comment")
+    @classmethod
+    def normalize_comment(cls, value):
+        if value is None:
+            return None
+        value = value.strip()
+        return value or None
+
+    @model_validator(mode="after")
+    def validate_reason(self):
+        if self.rating == "unhelpful" and self.reason is None:
+            raise ValueError("负面反馈必须选择原因")
+        if self.rating == "helpful":
+            self.reason = None
+        return self
+
+
+class MessageFeedbackResponse(BaseModel):
+    id: int
+    message_id: int
+    user_id: int
+    rating: FeedbackRating
+    reason: FeedbackReason | None
+    comment: str | None
+    created_at: datetime
+    updated_at: datetime | None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class MessageResponse(BaseModel):
     id: int
     conversation_id: int
@@ -41,6 +91,7 @@ class MessageResponse(BaseModel):
     sources: list[SourceReference] = Field(
         default_factory=list
     )
+    feedback: MessageFeedbackResponse | None = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
@@ -57,3 +108,18 @@ class MessageStreamResponse(BaseModel):
         default_factory=list
     )
     finish: bool = False
+
+
+class FeedbackIssueResponse(BaseModel):
+    feedback_id: int
+    message_id: int
+    conversation_id: int
+    conversation_title: str
+    question: str
+    answer: str
+    reason: FeedbackReason | None
+    comment: str | None
+    sources: list[SourceReference] = Field(
+        default_factory=list
+    )
+    created_at: datetime

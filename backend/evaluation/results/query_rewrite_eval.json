@@ -1,0 +1,581 @@
+{
+  "generated_at": "2026-11-26T04:54:05.236511+00:00",
+  "samples": 10,
+  "raw": {
+    "hit_at_1": 0.9,
+    "mrr_at_5": 0.9333,
+    "recall_at_5": 1.0
+  },
+  "user_augmented": {
+    "hit_at_1": 0.8,
+    "mrr_at_5": 0.8833,
+    "recall_at_5": 1.0
+  },
+  "context_augmented": {
+    "hit_at_1": 0.9,
+    "mrr_at_5": 0.9333,
+    "recall_at_5": 1.0
+  },
+  "rewritten": {
+    "hit_at_1": 0.8,
+    "mrr_at_5": 0.8667,
+    "recall_at_5": 1.0
+  },
+  "details": [
+    {
+      "id": "r001",
+      "original_query": "那潮湿环境呢？",
+      "expected_query": "潮湿环境下出现 E101 应该检查哪些问题？",
+      "rewritten_query": "E101 压力传感器异常在潮湿环境下应该怎么检查？",
+      "user_augmented_query": "E101 压力传感器异常应该怎么检查？ 那潮湿环境呢？",
+      "context_augmented_query": "E101 压力传感器异常应该怎么检查？\n建议断电后检查传感器插头、5V 供电和信号线。\n当前问题：那潮湿环境呢？",
+      "gold_docs": [
+        "service_bulletins",
+        "troubleshooting_guide"
+      ],
+      "raw": {
+        "docs": [
+          "service_bulletins",
+          "troubleshooting_guide",
+          "maintenance_sop",
+          "warranty_policy",
+          "operation_manual"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "service_bulletins",
+          "troubleshooting_guide",
+          "fault_codes",
+          "maintenance_sop",
+          "parts_catalog"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "troubleshooting_guide",
+          "service_bulletins",
+          "fault_codes",
+          "parts_catalog",
+          "maintenance_sop"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "service_bulletins",
+          "troubleshooting_guide",
+          "fault_codes",
+          "warranty_policy",
+          "safety_notice"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r002",
+      "original_query": "温度超过 40 度怎么办？",
+      "expected_query": "E103 电机温度过高且环境温度超过 40 摄氏度时怎么处理？",
+      "rewritten_query": "E103 电机温度超过 40 度怎么办？",
+      "user_augmented_query": "E103 是什么故障？ 温度超过 40 度怎么办？",
+      "context_augmented_query": "E103 是什么故障？\nE103 表示电机温度过高。\n当前问题：温度超过 40 度怎么办？",
+      "gold_docs": [
+        "troubleshooting_guide",
+        "fault_codes"
+      ],
+      "raw": {
+        "docs": [
+          "troubleshooting_guide",
+          "parts_catalog",
+          "operation_manual",
+          "warranty_policy",
+          "fault_codes"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "troubleshooting_guide",
+          "fault_codes",
+          "service_bulletins",
+          "parts_catalog",
+          "operation_manual"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "troubleshooting_guide",
+          "fault_codes",
+          "service_bulletins",
+          "operation_manual",
+          "warranty_policy"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "troubleshooting_guide",
+          "fault_codes",
+          "service_bulletins",
+          "warranty_policy",
+          "parts_catalog"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r003",
+      "original_query": "怎么判断是不是密封圈坏了？",
+      "expected_query": "E104 泵体泄漏时如何判断是否柱塞密封圈磨损？",
+      "rewritten_query": "怎么判断是不是密封圈坏了？",
+      "user_augmented_query": "设备报 E104。 怎么判断是不是密封圈坏了？",
+      "context_augmented_query": "设备报 E104。\nE104 表示泵体高压侧泄漏。\n当前问题：怎么判断是不是密封圈坏了？",
+      "gold_docs": [
+        "troubleshooting_guide",
+        "fault_codes"
+      ],
+      "raw": {
+        "docs": [
+          "service_bulletins",
+          "parts_catalog",
+          "fault_codes",
+          "troubleshooting_guide",
+          "warranty_policy"
+        ],
+        "rr": 0.3333333333333333,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "service_bulletins",
+          "troubleshooting_guide",
+          "fault_codes",
+          "maintenance_sop",
+          "safety_notice"
+        ],
+        "rr": 0.5,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "troubleshooting_guide",
+          "service_bulletins",
+          "fault_codes",
+          "maintenance_sop",
+          "warranty_policy"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "service_bulletins",
+          "parts_catalog",
+          "fault_codes",
+          "troubleshooting_guide",
+          "warranty_policy"
+        ],
+        "rr": 0.3333333333333333,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r004",
+      "original_query": "那最大流量呢？",
+      "expected_query": "X200-A 的最大流量是多少？",
+      "rewritten_query": "X200-A 的最大流量是多少？",
+      "user_augmented_query": "X200-A 的最大工作压力是多少？ 那最大流量呢？",
+      "context_augmented_query": "X200-A 的最大工作压力是多少？\n最大工作压力是 18 MPa。\n当前问题：那最大流量呢？",
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "raw": {
+        "docs": [
+          "operation_manual",
+          "parts_catalog",
+          "fault_codes",
+          "maintenance_sop",
+          "troubleshooting_guide"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "parts_catalog",
+          "warranty_policy",
+          "operation_manual",
+          "troubleshooting_guide",
+          "fault_codes"
+        ],
+        "rr": 0.3333333333333333,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "parts_catalog",
+          "warranty_policy",
+          "operation_manual",
+          "troubleshooting_guide",
+          "fault_codes"
+        ],
+        "rr": 0.3333333333333333,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "parts_catalog",
+          "warranty_policy",
+          "operation_manual",
+          "fault_codes",
+          "safety_notice"
+        ],
+        "rr": 0.3333333333333333,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r005",
+      "original_query": "多久换一次？",
+      "expected_query": "X200-A 柱塞泵润滑油多久更换一次？",
+      "rewritten_query": "柱塞泵润滑油多久换一次？",
+      "user_augmented_query": "柱塞泵润滑油应该怎么维护？ 多久换一次？",
+      "context_augmented_query": "柱塞泵润滑油应该怎么维护？\n检查液位，油液异常时立即更换。\n当前问题：多久换一次？",
+      "gold_docs": [
+        "maintenance_sop"
+      ],
+      "raw": {
+        "docs": [
+          "maintenance_sop",
+          "warranty_policy",
+          "service_bulletins",
+          "parts_catalog",
+          "operation_manual"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "maintenance_sop",
+          "warranty_policy",
+          "parts_catalog",
+          "service_bulletins",
+          "fault_codes"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "maintenance_sop",
+          "warranty_policy",
+          "fault_codes",
+          "parts_catalog",
+          "troubleshooting_guide"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "maintenance_sop",
+          "warranty_policy",
+          "fault_codes",
+          "parts_catalog",
+          "service_bulletins"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r006",
+      "original_query": "旧型号还能继续用吗？",
+      "expected_query": "旧的进水过滤网零件号 F20-00 还可以继续使用吗？",
+      "rewritten_query": "旧型号还能继续用吗？",
+      "user_augmented_query": "进水过滤网更换成 F20-01 了。 旧型号还能继续用吗？",
+      "context_augmented_query": "进水过滤网更换成 F20-01 了。\nF20-01 是新的过滤网零件号。\n当前问题：旧型号还能继续用吗？",
+      "gold_docs": [
+        "service_bulletins",
+        "parts_catalog"
+      ],
+      "raw": {
+        "docs": [
+          "service_bulletins",
+          "parts_catalog",
+          "troubleshooting_guide",
+          "warranty_policy",
+          "maintenance_sop"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "service_bulletins",
+          "parts_catalog",
+          "troubleshooting_guide",
+          "maintenance_sop",
+          "warranty_policy"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "service_bulletins",
+          "parts_catalog",
+          "troubleshooting_guide",
+          "maintenance_sop",
+          "warranty_policy"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "service_bulletins",
+          "parts_catalog",
+          "troubleshooting_guide",
+          "warranty_policy",
+          "maintenance_sop"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r007",
+      "original_query": "用海水弄坏了保修吗？",
+      "expected_query": "使用海水导致 X200-A 损坏是否在保修范围内？",
+      "rewritten_query": "用海水弄坏了保修吗？",
+      "user_augmented_query": "X200-A 的保修期是多久？ 用海水弄坏了保修吗？",
+      "context_augmented_query": "X200-A 的保修期是多久？\n整机保修期为 24 个月。\n当前问题：用海水弄坏了保修吗？",
+      "gold_docs": [
+        "warranty_policy"
+      ],
+      "raw": {
+        "docs": [
+          "warranty_policy",
+          "parts_catalog",
+          "operation_manual",
+          "maintenance_sop",
+          "service_bulletins"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "warranty_policy",
+          "maintenance_sop",
+          "service_bulletins",
+          "parts_catalog",
+          "operation_manual"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "warranty_policy",
+          "maintenance_sop",
+          "service_bulletins",
+          "parts_catalog",
+          "operation_manual"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "warranty_policy",
+          "parts_catalog",
+          "operation_manual",
+          "maintenance_sop",
+          "service_bulletins"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r008",
+      "original_query": "它会自动恢复吗？",
+      "expected_query": "X200-A 急停按钮触发后设备会自动恢复运行吗？",
+      "rewritten_query": "急停按钮触发后排除故障并人工复位，它会自动恢复吗？",
+      "user_augmented_query": "急停按钮触发后应该做什么？ 它会自动恢复吗？",
+      "context_augmented_query": "急停按钮触发后应该做什么？\n需要排除故障并人工复位。\n当前问题：它会自动恢复吗？",
+      "gold_docs": [
+        "safety_notice",
+        "service_bulletins"
+      ],
+      "raw": {
+        "docs": [
+          "service_bulletins",
+          "safety_notice",
+          "warranty_policy",
+          "maintenance_sop",
+          "parts_catalog"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "service_bulletins",
+          "maintenance_sop",
+          "safety_notice",
+          "operation_manual",
+          "fault_codes"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "service_bulletins",
+          "maintenance_sop",
+          "safety_notice",
+          "fault_codes",
+          "warranty_policy"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "service_bulletins",
+          "fault_codes",
+          "safety_notice",
+          "maintenance_sop",
+          "operation_manual"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r009",
+      "original_query": "压力上不去呢？",
+      "expected_query": "X200-A 压力无法升高时应该按什么顺序排查？",
+      "rewritten_query": "设备没有水压，压力上不去呢？",
+      "user_augmented_query": "设备没有水压。 压力上不去呢？",
+      "context_augmented_query": "设备没有水压。\n可以先检查进水和水路。\n当前问题：压力上不去呢？",
+      "gold_docs": [
+        "troubleshooting_guide"
+      ],
+      "raw": {
+        "docs": [
+          "troubleshooting_guide",
+          "operation_manual",
+          "service_bulletins",
+          "maintenance_sop",
+          "parts_catalog"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "troubleshooting_guide",
+          "operation_manual",
+          "maintenance_sop",
+          "safety_notice",
+          "service_bulletins"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "troubleshooting_guide",
+          "operation_manual",
+          "maintenance_sop",
+          "service_bulletins",
+          "fault_codes"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "troubleshooting_guide",
+          "operation_manual",
+          "maintenance_sop",
+          "safety_notice",
+          "service_bulletins"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    },
+    {
+      "id": "r010",
+      "original_query": "低压大流量用哪个？",
+      "expected_query": "X200-A 需要低压大流量清洗时应选择哪个喷嘴？",
+      "rewritten_query": "低压大流量用哪个？",
+      "user_augmented_query": "备件目录里有哪些喷嘴？ 低压大流量用哪个？",
+      "context_augmented_query": "备件目录里有哪些喷嘴？\n包括 N15-03 和 N25-04。\n当前问题：低压大流量用哪个？",
+      "gold_docs": [
+        "parts_catalog"
+      ],
+      "raw": {
+        "docs": [
+          "parts_catalog",
+          "operation_manual",
+          "fault_codes",
+          "troubleshooting_guide",
+          "safety_notice"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "user_augmented": {
+        "docs": [
+          "parts_catalog",
+          "operation_manual",
+          "maintenance_sop",
+          "safety_notice",
+          "fault_codes"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "context_augmented": {
+        "docs": [
+          "parts_catalog",
+          "maintenance_sop",
+          "operation_manual",
+          "fault_codes",
+          "safety_notice"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      },
+      "rewritten": {
+        "docs": [
+          "parts_catalog",
+          "operation_manual",
+          "fault_codes",
+          "troubleshooting_guide",
+          "safety_notice"
+        ],
+        "rr": 1.0,
+        "recall_at_5": 1.0
+      }
+    }
+  ]
+}

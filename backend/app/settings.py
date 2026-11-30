@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings
+from typing import Literal
 
 
 class Settings(BaseSettings):
@@ -10,6 +11,12 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "./uploads"
     HF_ENDPOINT: str = "https://hf-mirror.com"
     HF_HUB_DISABLE_XET: bool = True
+    RETRIEVAL_STRATEGY: Literal["dense", "hybrid"] = "hybrid"
+    RETRIEVAL_CANDIDATE_K: int = 20
+    RRF_K: int = 60
+    QUERY_REWRITE_ENABLED: bool = False
+    CHUNK_SIZE_TOKENS: int = 400
+    CHUNK_OVERLAP_TOKENS: int = 60
 
     class Config:
         env_file = ".env"

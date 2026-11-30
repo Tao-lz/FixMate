@@ -18,7 +18,7 @@ class LLMClient:
             self._llm = ChatDeepSeek(
                 model="deepseek-chat",
                 api_key=settings.DEEPSEEK_API_KEY,
-                temperature=0.7,
+                temperature=0.2,
                 max_tokens=2000,
             )
 

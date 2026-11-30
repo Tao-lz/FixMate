@@ -95,7 +95,7 @@ const panelMaxDist = 320
 const characters: Character[] = [
   {
     id: 'purple',
-    color: '#7c3aed',
+    color: '#3b6f69',
     width: 110,
     height: 340,
     baseX: 100,
@@ -117,13 +117,13 @@ const characters: Character[] = [
       left: '48%',
       width: '8px',
       height: '32px',
-      background: '#7c3aed',
+      background: '#3b6f69',
       borderRadius: '4px',
     },
   },
   {
     id: 'black',
-    color: '#1f2937',
+    color: '#123049',
     width: 80,
     height: 290,
     baseX: 210,
@@ -141,7 +141,7 @@ const characters: Character[] = [
   },
   {
     id: 'yellow',
-    color: '#eab308',
+    color: '#c79a3d',
     width: 95,
     height: 248,
     baseX: 330,
@@ -159,7 +159,7 @@ const characters: Character[] = [
   },
   {
     id: 'orange',
-    color: '#f97316',
+    color: '#b94f22',
     width: 190,
     height: 95,
     baseX: 140,
@@ -257,7 +257,7 @@ function getMouthStyle(char: Character) {
     top: `${char.mouthY}px`,
     width: `${char.mouthWidth}px`,
     height: `${smile}px`,
-    background: char.color === 'orange' || char.color === 'yellow'
+    background: char.id === 'orange' || char.id === 'yellow'
       ? '#1f2937'
       : '#ffffff',
     borderRadius: '0 0 50% 50% / 0 0 100% 100%',
@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
 }
 
 .character-body.turning {
-  filter: brightness(0.88);
+  filter: brightness(0.9);
 }
 
 .face-area {

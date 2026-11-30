@@ -1,19 +1,23 @@
-# 技术文档问答助手
+# FixMate
 
-基于 Vue 3、FastAPI、LangChain、Chroma 和 DeepSeek 构建的全栈 RAG
-技术文档问答项目。用户可以创建知识库、上传技术文档，并通过带来源引用的
-流式对话查询文档内容。
+**FixMate** 是面向设备售后工程师的全栈知识问答与故障排查平台。用户可以按
+设备型号、固件版本和手册版本管理售后资料，通过 Hybrid RAG 查询故障码、
+安全须知、维修步骤和备件信息，并追溯到具体文档。
+
+> 查手册、排故障、追溯依据。
 
 ## 功能
 
 - 用户注册、登录和 JWT 身份认证
-- 知识库创建、编辑和删除
+- 设备资料库创建、编辑和删除
 - PDF、DOCX、TXT、Markdown 文档上传
 - 10MB 文件大小限制
-- 中文文档分块、向量化和知识库隔离检索
+- BGE 向量检索、BM25 关键词检索和 RRF 混合召回
+- 设备型号、固件版本、手册版本和售后资料分类
 - DeepSeek RAG 问答
 - SSE 流式回答
 - 回答来源引用
+- 回答反馈和待改进问题沉淀
 - 对话创建、改名、删除和历史记录
 - 响应式 Vue 3 管理界面
 
@@ -42,12 +46,13 @@
 - LangChain
 - Chroma
 - `BAAI/bge-small-zh-v1.5`
+- BM25 + RRF 混合检索
 - DeepSeek `deepseek-chat`
 
 ## 项目结构
 
 ```text
-技术文档问答助手/
+FixMate/
 ├─ backend/
 │  ├─ app/
 │  │  ├─ models/          # SQLAlchemy 数据模型
@@ -159,6 +164,12 @@ python -c "import secrets; print(secrets.token_hex(32))"
 | `UPLOAD_DIR` | 原始文档和 Chroma 数据的保存目录 |
 | `HF_ENDPOINT` | Hugging Face 模型下载镜像 |
 | `HF_HUB_DISABLE_XET` | 禁用 Xet 下载，避免部分网络环境出现 401 |
+| `RETRIEVAL_STRATEGY` | `hybrid` 或 `dense`，默认使用混合检索 |
+| `RETRIEVAL_CANDIDATE_K` | Dense 和 BM25 每路候选数，默认 20 |
+| `RRF_K` | RRF 排名平滑常数，默认 60 |
+| `QUERY_REWRITE_ENABLED` | 是否启用多轮追问改写，当前默认关闭 |
+| `CHUNK_SIZE_TOKENS` | BGE token 分块大小，默认 400 |
+| `CHUNK_OVERLAP_TOKENS` | token 重叠大小，默认 60 |
 
 不要把 `backend/.env` 提交到 Git。
 
@@ -211,11 +222,11 @@ baseURL: 'http://localhost:8000/api/v1'
 ## 首次运行说明
 
 1. 打开前端注册用户并登录。
-2. 创建知识库。
-3. 上传 PDF、DOCX、TXT 或 Markdown 文档。
+2. 创建设备售后资料库，填写设备型号、固件版本和手册版本。
+3. 上传 PDF、DOCX、TXT 或 Markdown 售后资料并选择资料类型。
 4. 首次上传会下载 `BAAI/bge-small-zh-v1.5`，耗时取决于网络。
-5. 文档状态变为 `vectorized` 后创建对话。
-6. 选择对应知识库并发送问题。
+5. 文档状态变为 `vectorized` 后创建故障排查会话。
+6. 选择对应设备资料库并发送问题。
 
 DeepSeek API Key 缺失时，登录和知识库管理仍可使用，但 RAG 回答会失败。
 
@@ -241,23 +252,23 @@ npm run preview
 当前项目使用 SQLite 和本地 Chroma，建议只启动一个 Uvicorn Worker：
 
 ```bash
-cd /opt/technical-doc-assistant/backend
+cd /opt/fixmate/backend
 source venv/bin/activate
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-systemd 服务示例 `/etc/systemd/system/technical-doc-assistant.service`：
+systemd 服务示例 `/etc/systemd/system/fixmate.service`：
 
 ```ini
 [Unit]
-Description=Technical Document Assistant API
+Description=FixMate Equipment Service Knowledge API
 After=network.target
 
 [Service]
 Type=simple
 User=www-data
-WorkingDirectory=/opt/technical-doc-assistant/backend
-ExecStart=/opt/technical-doc-assistant/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+WorkingDirectory=/opt/fixmate/backend
+ExecStart=/opt/fixmate/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 Restart=always
 RestartSec=5
 
@@ -269,8 +280,8 @@ WantedBy=multi-user.target
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now technical-doc-assistant
-sudo systemctl status technical-doc-assistant
+sudo systemctl enable --now fixmate
+sudo systemctl status fixmate
 ```
 
 ### 2. 构建前端
@@ -284,7 +295,7 @@ baseURL: '/api/v1'
 然后构建：
 
 ```bash
-cd /opt/technical-doc-assistant/frontend
+cd /opt/fixmate/frontend
 npm install
 npm run build
 ```
@@ -296,7 +307,7 @@ server {
     listen 80;
     server_name example.com;
 
-    root /opt/technical-doc-assistant/frontend/dist;
+    root /opt/fixmate/frontend/dist;
     index index.html;
 
     client_max_body_size 12m;
@@ -359,7 +370,19 @@ Invoke-RestMethod http://localhost:8000/
 预期返回：
 
 ```json
-{"message":"Hello World"}
+{
+  "message": "FixMate API is running",
+  "service": "FixMate",
+  "version": "1.0.0"
+}
+```
+
+后端自动化测试：
+
+```powershell
+cd backend
+pip install -r requirements-dev.txt
+pytest
 ```
 
 检查前端类型和生产构建：
@@ -372,9 +395,9 @@ npm run build
 完整验收流程：
 
 1. 注册并登录。
-2. 创建知识库。
-3. 上传测试文档并等待状态变为 `vectorized`。
-4. 创建对话并发送文档相关问题。
+2. 创建设备资料库并填写型号/版本。
+3. 上传测试资料并等待状态变为 `vectorized`。
+4. 创建故障排查会话并发送设备问题。
 5. 确认回答逐步显示且包含来源。
 6. 刷新页面，确认历史消息仍然存在。
 7. 验证知识库、文档和对话的编辑与删除。

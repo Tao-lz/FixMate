@@ -38,6 +38,7 @@ def register_user(db: Session, user_data: UserCreate):
     return new_user
 
 
+
 def login_user(db: Session, login_data: UserLogin):
     user = db.query(User).filter(
         User.username == login_data.username

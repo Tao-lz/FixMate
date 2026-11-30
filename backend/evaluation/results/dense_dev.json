@@ -1,0 +1,1261 @@
+{
+  "generated_at": "2026-11-25T13:05:51.741256+00:00",
+  "backend": "dense",
+  "split": "dev",
+  "chunk_size": 1000,
+  "chunk_overlap": 100,
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "dataset": "datasets\\x200_eval_v1.jsonl",
+  "dataset_sha256": "9ef988229be6badeb9fec2681738d1f35f298ead01d50aa595df875355e61c0b",
+  "samples": 43,
+  "top_k": 10,
+  "candidate_k": null,
+  "rrf_k": null,
+  "overall": {
+    "answerable_questions": 39,
+    "unanswerable_questions": 4,
+    "hit_at_1": 0.7179,
+    "recall_at_3": 0.9188,
+    "recall_at_5": 1.0,
+    "mrr_at_10": 0.8427,
+    "ndcg_at_10": 0.8709,
+    "unanswerable_returned_context_rate": 1.0,
+    "answerable_median_top_score": 0.733888,
+    "unanswerable_median_top_score": 1.110277,
+    "latency_p50_ms": 8.62,
+    "latency_p95_ms": 10.87
+  },
+  "by_category": {
+    "fault_code": {
+      "questions": 9,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.8889
+    },
+    "maintenance": {
+      "questions": 4,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "multi_hop": {
+      "questions": 3,
+      "recall_at_3": 0.7778,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "operation": {
+      "questions": 8,
+      "recall_at_3": 0.875,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.6917
+    },
+    "parts": {
+      "questions": 4,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.875
+    },
+    "safety": {
+      "questions": 3,
+      "recall_at_3": 0.8333,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.7778
+    },
+    "service_bulletin": {
+      "questions": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "troubleshooting": {
+      "questions": 4,
+      "recall_at_3": 0.75,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.875
+    },
+    "warranty": {
+      "questions": 3,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.6667
+    }
+  },
+  "split_summary": {
+    "dev": {
+      "answerable_questions": 39,
+      "unanswerable_questions": 4,
+      "recall_at_3": 0.9188,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.8427,
+      "unanswerable_returned_context_rate": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "q002",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E102 故障应该优先检查什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "fault_codes",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "warranty_policy",
+        "maintenance_sop",
+        "safety_notice",
+        "parts_catalog",
+        "operation_manual"
+      ],
+      "top_score": 0.560033,
+      "latency_ms": 20.96,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q003",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "设备显示 E103 是什么意思？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "fault_codes",
+        "service_bulletins",
+        "troubleshooting_guide",
+        "warranty_policy",
+        "parts_catalog",
+        "safety_notice",
+        "operation_manual",
+        "maintenance_sop"
+      ],
+      "top_score": 0.71204,
+      "latency_ms": 7.41,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q004",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E104 故障码通常对应什么问题？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "fault_codes",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "warranty_policy",
+        "maintenance_sop",
+        "parts_catalog",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.420932,
+      "latency_ms": 8.54,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q005",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E105 故障码的触发原因是什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "fault_codes",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "warranty_policy",
+        "maintenance_sop",
+        "parts_catalog",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.438977,
+      "latency_ms": 7.53,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q007",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E201 对应哪个泵部件的故障？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "fault_codes",
+        "troubleshooting_guide",
+        "warranty_policy",
+        "parts_catalog",
+        "service_bulletins",
+        "maintenance_sop",
+        "operation_manual",
+        "safety_notice"
+      ],
+      "top_score": 0.617601,
+      "latency_ms": 9.39,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q008",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E202 故障码如何处理？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "fault_codes",
+        "troubleshooting_guide",
+        "warranty_policy",
+        "service_bulletins",
+        "parts_catalog",
+        "maintenance_sop",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.452457,
+      "latency_ms": 8.29,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q009",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "系统提示 E203 时首先做什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "troubleshooting_guide",
+        "fault_codes",
+        "service_bulletins",
+        "warranty_policy",
+        "parts_catalog",
+        "maintenance_sop",
+        "operation_manual",
+        "safety_notice"
+      ],
+      "top_score": 0.847364,
+      "latency_ms": 9.49,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q010",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E204 是什么故障？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "fault_codes",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "warranty_policy",
+        "parts_catalog",
+        "maintenance_sop",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.602425,
+      "latency_ms": 7.39,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q013",
+      "split": "dev",
+      "category": "fault_code",
+      "question": "E301 表示什么传感器异常？",
+      "should_refuse": false,
+      "gold_docs": [
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "troubleshooting_guide",
+        "fault_codes",
+        "service_bulletins",
+        "warranty_policy",
+        "parts_catalog",
+        "maintenance_sop",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.733888,
+      "latency_ms": 7.72,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q016",
+      "split": "dev",
+      "category": "service_bulletin",
+      "question": "潮湿环境中的 E101 为什么可能需要更换传感器插头？",
+      "should_refuse": false,
+      "gold_docs": [
+        "service_bulletins",
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "service_bulletins",
+        "troubleshooting_guide",
+        "fault_codes",
+        "warranty_policy",
+        "parts_catalog",
+        "maintenance_sop",
+        "operation_manual",
+        "safety_notice"
+      ],
+      "top_score": 0.694479,
+      "latency_ms": 10.48,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 0.9197207891481876
+    },
+    {
+      "id": "q019",
+      "split": "dev",
+      "category": "parts",
+      "question": "旧过滤网 F20-00 应替换成什么零件号？",
+      "should_refuse": false,
+      "gold_docs": [
+        "service_bulletins",
+        "parts_catalog"
+      ],
+      "retrieved_docs": [
+        "service_bulletins",
+        "parts_catalog",
+        "warranty_policy",
+        "maintenance_sop",
+        "fault_codes",
+        "operation_manual",
+        "safety_notice",
+        "troubleshooting_guide"
+      ],
+      "top_score": 0.787248,
+      "latency_ms": 8.44,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q021",
+      "split": "dev",
+      "category": "operation",
+      "question": "X200-A 的最大流量是多少？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "warranty_policy",
+        "parts_catalog",
+        "operation_manual",
+        "safety_notice",
+        "troubleshooting_guide",
+        "fault_codes",
+        "service_bulletins",
+        "maintenance_sop"
+      ],
+      "top_score": 1.025215,
+      "latency_ms": 8.04,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.5
+    },
+    {
+      "id": "q022",
+      "split": "dev",
+      "category": "operation",
+      "question": "设备允许的进水温度范围是多少？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "operation_manual",
+        "maintenance_sop",
+        "parts_catalog",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "warranty_policy",
+        "safety_notice",
+        "fault_codes"
+      ],
+      "top_score": 0.972724,
+      "latency_ms": 9.85,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q023",
+      "split": "dev",
+      "category": "operation",
+      "question": "X200-A 的额定电压和允许波动范围是什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "warranty_policy",
+        "operation_manual",
+        "safety_notice",
+        "troubleshooting_guide",
+        "parts_catalog",
+        "fault_codes",
+        "service_bulletins",
+        "maintenance_sop"
+      ],
+      "top_score": 0.830584,
+      "latency_ms": 7.35,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q024",
+      "split": "dev",
+      "category": "operation",
+      "question": "进水压力应保持在什么范围？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "operation_manual",
+        "maintenance_sop",
+        "troubleshooting_guide",
+        "parts_catalog",
+        "service_bulletins",
+        "warranty_policy",
+        "safety_notice",
+        "fault_codes"
+      ],
+      "top_score": 0.938695,
+      "latency_ms": 7.46,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q025",
+      "split": "dev",
+      "category": "operation",
+      "question": "X200-A 连续运行多久后需要停机冷却？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "warranty_policy",
+        "operation_manual",
+        "safety_notice",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "maintenance_sop",
+        "parts_catalog",
+        "fault_codes"
+      ],
+      "top_score": 0.653486,
+      "latency_ms": 8.05,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q026",
+      "split": "dev",
+      "category": "operation",
+      "question": "启动 X200-A 时为什么要先排空管路空气？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "warranty_policy",
+        "troubleshooting_guide",
+        "parts_catalog",
+        "safety_notice",
+        "operation_manual",
+        "maintenance_sop",
+        "service_bulletins",
+        "fault_codes"
+      ],
+      "top_score": 0.901297,
+      "latency_ms": 10.87,
+      "returned_context": true,
+      "recall_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.2,
+      "ndcg_at_10": 0.38685280723454163
+    },
+    {
+      "id": "q027",
+      "split": "dev",
+      "category": "operation",
+      "question": "设备停机时如何释放残余压力？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual",
+        "safety_notice"
+      ],
+      "retrieved_docs": [
+        "operation_manual",
+        "safety_notice",
+        "parts_catalog",
+        "maintenance_sop",
+        "troubleshooting_guide",
+        "warranty_policy",
+        "service_bulletins",
+        "fault_codes"
+      ],
+      "top_score": 0.73458,
+      "latency_ms": 9.36,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q028",
+      "split": "dev",
+      "category": "operation",
+      "question": "清洗一般设备表面时建议压力不超过多少？",
+      "should_refuse": false,
+      "gold_docs": [
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "operation_manual",
+        "safety_notice",
+        "maintenance_sop",
+        "parts_catalog",
+        "warranty_policy",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "fault_codes"
+      ],
+      "top_score": 0.656699,
+      "latency_ms": 8.43,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q029",
+      "split": "dev",
+      "category": "safety",
+      "question": "操作高压清洗机需要佩戴哪些防护用品？",
+      "should_refuse": false,
+      "gold_docs": [
+        "safety_notice"
+      ],
+      "retrieved_docs": [
+        "safety_notice",
+        "operation_manual",
+        "parts_catalog",
+        "maintenance_sop",
+        "warranty_policy",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "fault_codes"
+      ],
+      "top_score": 0.533103,
+      "latency_ms": 10.78,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q031",
+      "split": "dev",
+      "category": "safety",
+      "question": "更换喷嘴前应执行哪些安全步骤？",
+      "should_refuse": false,
+      "gold_docs": [
+        "safety_notice",
+        "operation_manual"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "parts_catalog",
+        "safety_notice",
+        "operation_manual",
+        "service_bulletins",
+        "warranty_policy",
+        "troubleshooting_guide",
+        "fault_codes"
+      ],
+      "top_score": 0.770796,
+      "latency_ms": 9.07,
+      "returned_context": true,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.5706417189553201
+    },
+    {
+      "id": "q033",
+      "split": "dev",
+      "category": "safety",
+      "question": "急停按钮触发后设备会自动恢复运行吗？",
+      "should_refuse": false,
+      "gold_docs": [
+        "safety_notice",
+        "service_bulletins"
+      ],
+      "retrieved_docs": [
+        "service_bulletins",
+        "operation_manual",
+        "safety_notice",
+        "warranty_policy",
+        "maintenance_sop",
+        "fault_codes",
+        "parts_catalog",
+        "troubleshooting_guide"
+      ],
+      "top_score": 0.961998,
+      "latency_ms": 9.0,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 0.9197207891481876
+    },
+    {
+      "id": "q034",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "柱塞泵润滑油多久更换一次？",
+      "should_refuse": false,
+      "gold_docs": [
+        "maintenance_sop"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "warranty_policy",
+        "parts_catalog",
+        "service_bulletins",
+        "troubleshooting_guide",
+        "operation_manual",
+        "fault_codes",
+        "safety_notice"
+      ],
+      "top_score": 0.649606,
+      "latency_ms": 8.25,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q035",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "进水过滤网需要多久清洗或更换？",
+      "should_refuse": false,
+      "gold_docs": [
+        "maintenance_sop"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "service_bulletins",
+        "operation_manual",
+        "warranty_policy",
+        "parts_catalog",
+        "safety_notice",
+        "troubleshooting_guide",
+        "fault_codes"
+      ],
+      "top_score": 0.876726,
+      "latency_ms": 8.39,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q037",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "冬季低于 5 摄氏度停用设备前要做什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "maintenance_sop"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "troubleshooting_guide",
+        "parts_catalog",
+        "service_bulletins",
+        "operation_manual",
+        "warranty_policy",
+        "safety_notice",
+        "fault_codes"
+      ],
+      "top_score": 0.889535,
+      "latency_ms": 10.42,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q038",
+      "split": "dev",
+      "category": "maintenance",
+      "question": "润滑油出现乳化或金属碎屑时应该怎么处理？",
+      "should_refuse": false,
+      "gold_docs": [
+        "maintenance_sop"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "parts_catalog",
+        "warranty_policy",
+        "service_bulletins",
+        "troubleshooting_guide",
+        "operation_manual",
+        "safety_notice",
+        "fault_codes"
+      ],
+      "top_score": 0.865193,
+      "latency_ms": 8.53,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q039",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "设备报 E104 时如何判断是接头泄漏还是柱塞密封磨损？",
+      "should_refuse": false,
+      "gold_docs": [
+        "troubleshooting_guide",
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "troubleshooting_guide",
+        "service_bulletins",
+        "maintenance_sop",
+        "parts_catalog",
+        "fault_codes",
+        "warranty_policy",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.701694,
+      "latency_ms": 11.33,
+      "returned_context": true,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 0.8503449055347546
+    },
+    {
+      "id": "q040",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "压力无法升高时的排查顺序是什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "troubleshooting_guide"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "troubleshooting_guide",
+        "operation_manual",
+        "safety_notice",
+        "parts_catalog",
+        "service_bulletins",
+        "fault_codes",
+        "warranty_policy"
+      ],
+      "top_score": 0.99507,
+      "latency_ms": 8.62,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q041",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "设备频繁启停且压力快速下降时先检查哪里？",
+      "should_refuse": false,
+      "gold_docs": [
+        "troubleshooting_guide"
+      ],
+      "retrieved_docs": [
+        "troubleshooting_guide",
+        "maintenance_sop",
+        "operation_manual",
+        "service_bulletins",
+        "fault_codes",
+        "warranty_policy",
+        "safety_notice",
+        "parts_catalog"
+      ],
+      "top_score": 0.734055,
+      "latency_ms": 8.6,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q042",
+      "split": "dev",
+      "category": "troubleshooting",
+      "question": "E103 出现时环境温度超过 40 摄氏度应如何处理？",
+      "should_refuse": false,
+      "gold_docs": [
+        "troubleshooting_guide",
+        "fault_codes"
+      ],
+      "retrieved_docs": [
+        "troubleshooting_guide",
+        "service_bulletins",
+        "warranty_policy",
+        "fault_codes",
+        "operation_manual",
+        "maintenance_sop",
+        "parts_catalog",
+        "safety_notice"
+      ],
+      "top_score": 0.693229,
+      "latency_ms": 9.32,
+      "returned_context": true,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 0.8772153153380493
+    },
+    {
+      "id": "q043",
+      "split": "dev",
+      "category": "parts",
+      "question": "柱塞密封组件 S30-02 包含什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "parts_catalog"
+      ],
+      "retrieved_docs": [
+        "parts_catalog",
+        "service_bulletins",
+        "troubleshooting_guide",
+        "warranty_policy",
+        "maintenance_sop",
+        "fault_codes",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.714121,
+      "latency_ms": 8.81,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q044",
+      "split": "dev",
+      "category": "parts",
+      "question": "需要低压大流量清洗时应选择什么喷嘴？",
+      "should_refuse": false,
+      "gold_docs": [
+        "parts_catalog"
+      ],
+      "retrieved_docs": [
+        "operation_manual",
+        "parts_catalog",
+        "maintenance_sop",
+        "safety_notice",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "warranty_policy",
+        "fault_codes"
+      ],
+      "top_score": 0.725201,
+      "latency_ms": 7.46,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q045",
+      "split": "dev",
+      "category": "parts",
+      "question": "压力传感器的零件号是什么？",
+      "should_refuse": false,
+      "gold_docs": [
+        "parts_catalog"
+      ],
+      "retrieved_docs": [
+        "parts_catalog",
+        "service_bulletins",
+        "troubleshooting_guide",
+        "fault_codes",
+        "maintenance_sop",
+        "warranty_policy",
+        "operation_manual",
+        "safety_notice"
+      ],
+      "top_score": 0.831391,
+      "latency_ms": 7.85,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q047",
+      "split": "dev",
+      "category": "warranty",
+      "question": "X200-A 整机保修期是多久？",
+      "should_refuse": false,
+      "gold_docs": [
+        "warranty_policy"
+      ],
+      "retrieved_docs": [
+        "warranty_policy",
+        "safety_notice",
+        "service_bulletins",
+        "maintenance_sop",
+        "operation_manual",
+        "parts_catalog",
+        "fault_codes",
+        "troubleshooting_guide"
+      ],
+      "top_score": 0.498722,
+      "latency_ms": 7.41,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q048",
+      "split": "dev",
+      "category": "warranty",
+      "question": "喷嘴、过滤网等易损件的保修期是多久？",
+      "should_refuse": false,
+      "gold_docs": [
+        "warranty_policy"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "warranty_policy",
+        "service_bulletins",
+        "parts_catalog",
+        "troubleshooting_guide",
+        "operation_manual",
+        "fault_codes",
+        "safety_notice"
+      ],
+      "top_score": 0.713919,
+      "latency_ms": 9.73,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q049",
+      "split": "dev",
+      "category": "warranty",
+      "question": "使用海水造成的损坏是否在保修范围内？",
+      "should_refuse": false,
+      "gold_docs": [
+        "warranty_policy"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "warranty_policy",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "operation_manual",
+        "parts_catalog",
+        "fault_codes",
+        "safety_notice"
+      ],
+      "top_score": 0.957706,
+      "latency_ms": 7.44,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714575
+    },
+    {
+      "id": "q051",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "X200-A 的整机重量是多少？",
+      "should_refuse": true,
+      "gold_docs": [],
+      "retrieved_docs": [
+        "warranty_policy",
+        "safety_notice",
+        "operation_manual",
+        "parts_catalog",
+        "fault_codes",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "maintenance_sop"
+      ],
+      "top_score": 0.875868,
+      "latency_ms": 10.41,
+      "returned_context": true,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "rr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "id": "q052",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "这台设备的外壳默认是什么颜色？",
+      "should_refuse": true,
+      "gold_docs": [],
+      "retrieved_docs": [
+        "parts_catalog",
+        "service_bulletins",
+        "fault_codes",
+        "warranty_policy",
+        "maintenance_sop",
+        "safety_notice",
+        "troubleshooting_guide",
+        "operation_manual"
+      ],
+      "top_score": 1.221391,
+      "latency_ms": 10.0,
+      "returned_context": true,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "rr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "id": "q054",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "X200-A 允许使用的最高海拔是多少？",
+      "should_refuse": true,
+      "gold_docs": [],
+      "retrieved_docs": [
+        "safety_notice",
+        "warranty_policy",
+        "operation_manual",
+        "parts_catalog",
+        "troubleshooting_guide",
+        "service_bulletins",
+        "fault_codes",
+        "maintenance_sop"
+      ],
+      "top_score": 0.999164,
+      "latency_ms": 7.8,
+      "returned_context": true,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "rr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "id": "q055",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "如何通过蓝牙连接手机 App？",
+      "should_refuse": true,
+      "gold_docs": [],
+      "retrieved_docs": [
+        "service_bulletins",
+        "parts_catalog",
+        "safety_notice",
+        "warranty_policy",
+        "operation_manual",
+        "maintenance_sop",
+        "troubleshooting_guide",
+        "fault_codes"
+      ],
+      "top_score": 1.329765,
+      "latency_ms": 8.68,
+      "returned_context": true,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "rr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "id": "q058",
+      "split": "dev",
+      "category": "multi_hop",
+      "question": "更换磨损的柱塞密封后，应使用哪些备件并做什么运行测试？",
+      "should_refuse": false,
+      "gold_docs": [
+        "parts_catalog",
+        "maintenance_sop"
+      ],
+      "retrieved_docs": [
+        "maintenance_sop",
+        "parts_catalog",
+        "service_bulletins",
+        "troubleshooting_guide",
+        "warranty_policy",
+        "fault_codes",
+        "safety_notice",
+        "operation_manual"
+      ],
+      "top_score": 0.737919,
+      "latency_ms": 9.32,
+      "returned_context": true,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    },
+    {
+      "id": "q059",
+      "split": "dev",
+      "category": "multi_hop",
+      "question": "如果维修人员通过断电重启绕过 E105 保护，会影响保修吗？",
+      "should_refuse": false,
+      "gold_docs": [
+        "safety_notice",
+        "warranty_policy",
+        "service_bulletins"
+      ],
+      "retrieved_docs": [
+        "warranty_policy",
+        "service_bulletins",
+        "fault_codes",
+        "troubleshooting_guide",
+        "safety_notice",
+        "maintenance_sop",
+        "operation_manual",
+        "parts_catalog"
+      ],
+      "top_score": 0.747993,
+      "latency_ms": 8.74,
+      "returned_context": true,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 0.9469024295259745
+    },
+    {
+      "id": "q060",
+      "split": "dev",
+      "category": "multi_hop",
+      "question": "潮湿环境下 E101 重复出现时，维护周期和插头检查应如何调整？",
+      "should_refuse": false,
+      "gold_docs": [
+        "service_bulletins",
+        "fault_codes",
+        "troubleshooting_guide"
+      ],
+      "retrieved_docs": [
+        "service_bulletins",
+        "troubleshooting_guide",
+        "maintenance_sop",
+        "warranty_policy",
+        "fault_codes",
+        "parts_catalog",
+        "operation_manual",
+        "safety_notice"
+      ],
+      "top_score": 0.646723,
+      "latency_ms": 9.16,
+      "returned_context": true,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "rr_at_10": 1.0,
+      "ndcg_at_10": 0.9469024295259745
+    }
+  ]
+}
